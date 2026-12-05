@@ -3,7 +3,7 @@
 .store-match-text{min-width:0;flex:1;}
 .store-logo{max-width:104px;max-height:38px;object-fit:contain;border-radius:6px;background:#fff;padding:4px;border:1px solid var(--border);}
 @media(max-width:700px){.store-match-line{gap:8px;}.store-logo{max-width:82px;max-height:32px;padding:3px;}}
-/* V0052: Behold butikkvalg ved GPS/API-feil og vis korrekt usikker status for bakgrunnsjobb. */
+/* V0053: Skrivebeskyttet API-diagnostikk ved feil; skill bekreftet auth-feil fra nettverk/CORS. */
 /* V0050: Kundeavis for aktiv butikkjede, ved siden av logoen. */
 .store-match-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:0 0 auto;}
 .store-kundeavis-link{color:var(--link);font-weight:bold;font-size:14px;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;}
@@ -1497,6 +1497,14 @@ async function fetchJson(url,options){
     try{data=JSON.parse(responseText);}catch(parseError){}
   }
 
+  if(res.ok && data===null && /text\/html/i.test(res.headers.get("Content-Type")||"")){
+    const error=new Error("API-et returnerte HTML i stedet for JSON. Mulig innloggingsside eller videresending.");
+    error.httpStatus=res.status;
+    error.requestUrl=url;
+    error.requestMethod=fetchOptions.method||"GET";
+    error.responseText=responseText.slice(0,500);
+    throw error;
+  }
   if(!res.ok || (data && data.error)){
     const error=new Error((data && (data.detail || data.error)) || responseText || `HTTP ${res.status}`);
     error.httpStatus=res.status;
@@ -1602,19 +1610,90 @@ function apiAccessBootstrapMessage(hasCachedList){
 function isShoppingTransportOrAccessError(error){
   const code=Number(error&&error.httpStatus||0);
   const message=String(error&&error.message||error||"").toLowerCase();
-  return [401,403].includes(code) || (!code && (
+  return [401,403,429,500,502,503,504].includes(code) || (!code && (
     message.includes("load failed") || message.includes("failed to fetch") ||
     message.includes("network") || message.includes("nettverk") ||
     message.includes("cors") || message.includes("access")
   ));
 }
-function shoppingApiRecoveryHtml(error){
-  if(!isShoppingTransportOrAccessError(error))return "";
-  return '<div style="margin-top:12px">API-et svarte ikke på forespørselen fra denne appvisningen. ' +
-    'Dette kan skyldes innlogging, nettlesertilgang eller nettverket. ' +
-    'Prøv å åpne API-tilgangen i Safari, gå tilbake og trykk Oppdater butikk på nytt.</div>' +
-    '<button type="button" class="action-button primary" style="margin-top:10px" onclick="event.stopPropagation();openApiAccessBootstrap()">Åpne API-tilgang</button>';
+// V0053: Kjør kun ved faktisk API-feil. GET endrer ikke butikk, varer eller handleøkter.
+// En avvist/uleselig fetch-respons kan skyldes CORS, nettverk eller Cloudflare Access.
+// Ikke anta "utlogget" uten konkret HTTP-respons.
+let shoppingApiDiagnosticCache=null;
+let shoppingApiDiagnosticInFlight=null;
+async function diagnoseShoppingApiAccess(){
+  const now=Date.now();
+  if(shoppingApiDiagnosticCache && now-shoppingApiDiagnosticCache.at<30000){
+    return shoppingApiDiagnosticCache.value;
+  }
+  if(shoppingApiDiagnosticInFlight)return shoppingApiDiagnosticInFlight;
+  shoppingApiDiagnosticInFlight=(async()=>{
+    const controller=new AbortController();
+    const timeoutId=setTimeout(()=>controller.abort(),7000);
+    let result={kind:"unknown",message:"Tilgangen kunne ikke bekreftes. Det kan skyldes nettverk, CORS eller Cloudflare Access."};
+    try{
+      // Den autentiserte GET-ruten er bekreftet eksisterende i Worker V261.
+      const res=await fetch(`${API_BASE}/shopping/type-order?chain=Standard`,{
+        method:"GET",credentials:"include",cache:"no-store",signal:controller.signal
+      });
+      const contentType=String(res.headers.get("Content-Type")||"").toLowerCase();
+      if(res.status===401){
+        result={kind:"login",message:"API-et svarer HTTP 401: Pålogging mangler eller er utløpt."};
+      }else if(res.status===403){
+        result={kind:"denied",message:"API-et svarer HTTP 403: Tilgang er avvist. Kontroller Cloudflare Access og Handleliste-rettigheter."};
+      }else if(res.ok && contentType.includes("application/json")){
+        const data=await res.json();
+        if(data && data.success===true){
+          result={kind:"available",message:"API-et og Handleliste-tilgangen svarer nå. Feilen kan være midlertidig eller knyttet til den aktuelle forespørselen."};
+        }else{
+          result={kind:"unexpected",message:"API-et svarte, men tilgangstesten ga ikke et forventet resultat."};
+        }
+      }else if(contentType.includes("text/html")){
+        result={kind:"html",message:"API-et returnerte en nettside i stedet for JSON. Det kan være en innloggingsside fra Cloudflare Access."};
+      }else if(res.status===429){
+        result={kind:"limited",message:"API-et svarte HTTP 429: For mange forespørsler."};
+      }else if(res.status>=500){
+        result={kind:"server",message:`API-et svarte HTTP ${res.status}: Serverfeil.`};
+      }else{
+        result={kind:"other",message:`API-tilgangstesten svarte HTTP ${res.status}.`};
+      }
+    }catch(error){
+      result={kind:"unknown",message:error && error.name==="AbortError"
+        ? "API-tilgangstesten fikk ikke svar innen 7 sekunder. Pålogging kan ikke fastslås."
+        : "API-tilgangstesten ble blokkert eller mistet forbindelsen. Pålogging kan ikke fastslås (nettverk, CORS eller Cloudflare Access)."};
+    }finally{
+      clearTimeout(timeoutId);
+    }
+    shoppingApiDiagnosticCache={at:Date.now(),value:result};
+    return result;
+  })();
+  try{return await shoppingApiDiagnosticInFlight;}
+  finally{shoppingApiDiagnosticInFlight=null;}
 }
+function shoppingApiRecoveryHtml(error,diagnostic){
+  if(!isShoppingTransportOrAccessError(error) && !diagnostic)return "";
+  const code=Number(error&&error.httpStatus||0);
+  const d=diagnostic||null;
+  let details="";
+  if(code===401){
+    details="API-et svarte HTTP 401: Du må logge inn på nytt.";
+  }else if(code===403){
+    details="API-et svarte HTTP 403: Tilgang ble avvist.";
+  }else if(code===429){
+    details="API-et svarte HTTP 429: For mange forespørsler.";
+  }else if(code>=500){
+    details=`API-et svarte HTTP ${code}: Serverfeil.`;
+  }else if(d){
+    details=d.message;
+  }else{
+    details="Forespørselen kunne ikke fullføres. Årsaken er ikke bekreftet.";
+  }
+  const openLabel=(code===401 || (d&&d.kind==="login"))?"Åpne API-pålogging":"Åpne API-tilgang";
+  // Ikke løft usikker nettverksfeil til påstand om utløpt pålogging.
+  return '<div style="margin-top:12px">'+esc(details)+'</div>'+
+    '<button type="button" class="action-button primary" style="margin-top:10px" onclick="event.stopPropagation();openApiAccessBootstrap()">'+openLabel+'</button>';
+}
+
 function openApiAccessBootstrap(){
   rememberApiAccessBootstrapPending(true);
   const opened=window.open(API_ACCESS_BOOTSTRAP_URL,"_blank");
@@ -3403,7 +3482,9 @@ async function checkCurrentStore(silent, options){
       const fallbackHint=hasPreviousStore
         ? "<br><br>Forrige butikkvalg er beholdt. Prøv Oppdater butikk igjen når forbindelsen fungerer."
         : "<br><br>Du kan velge butikkjede manuelt hvis automatisk butikksøk ikke fungerer.";
-      const recovery=shoppingApiRecoveryHtml(error);
+      const diagnostic=isShoppingTransportOrAccessError(error) ? await diagnoseShoppingApiAccess() : null;
+      if(requestId!==storeMatchRequestId)return;
+      const recovery=shoppingApiRecoveryHtml(error,diagnostic);
       setStoreMatchStatus(`Kunne ikke sjekke butikk.<br><br>${esc(error.message)}${fallbackHint}${recovery}`, "error");
       if(!silent)setStatus(`Kunne ikke oppdatere butikk.<br><br>${esc(error.message)}${fallbackHint}${recovery}`, "error",{skipErrorLog:true});
       void logHandlelisteError({
@@ -3866,7 +3947,8 @@ async function pollShoppingFinishWorkflow(instanceId,options={}){
     // V0052: Nettverksfeil betyr at vi ikke kjenner status. Ikke meld suksess
     // eller at jobben sikkert fortsetter. Behold lokalt lagret Workflow-ID.
     if(!quiet && !storeMatchRunning){
-      setStatus("Kunne ikke kontrollere status for tidligere påbegynt handel.<br>Ingen ny avslutning er startet. Jobb-ID er beholdt lokalt, men det er foreløpig ukjent om Cloudflare-jobben er fullført.<br>Kontroller status når API-forbindelsen er tilbake."+shoppingApiRecoveryHtml(error),"error",{skipErrorLog:true});
+      const diagnostic=isShoppingTransportOrAccessError(error) ? await diagnoseShoppingApiAccess() : null;
+      setStatus("Kunne ikke kontrollere status for tidligere påbegynt handel.<br>Ingen ny avslutning er startet. Jobb-ID er beholdt lokalt, men det er foreløpig ukjent om Cloudflare-jobben er fullført.<br>Kontroller status når API-forbindelsen er tilbake."+shoppingApiRecoveryHtml(error,diagnostic),"error",{skipErrorLog:true});
     }
     window.setTimeout(()=>pollShoppingFinishWorkflow(instanceId,{quiet:false}),15000);
     return null;
@@ -4243,7 +4325,7 @@ loadItems().then(()=>maybeResumeShoppingFinishWorkflow()).catch(error=>{ if(!sho
   },1000);
 })();
 </script>
-<div>V0052</div><script src="handleliste-item-dialog.js?v=6"></script>
+<div>V0053</div><script src="handleliste-item-dialog.js?v=6"></script>
 <script>
 HandlelisteItemDialog.configure({
   apiBase: API_BASE,
