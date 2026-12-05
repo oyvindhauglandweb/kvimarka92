@@ -3,7 +3,7 @@
 .store-match-text{min-width:0;flex:1;}
 .store-logo{max-width:104px;max-height:38px;object-fit:contain;border-radius:6px;background:#fff;padding:4px;border:1px solid var(--border);}
 @media(max-width:700px){.store-match-line{gap:8px;}.store-logo{max-width:82px;max-height:32px;padding:3px;}}
-/* V0051: Behold butikkvalg ved GPS/API-feil og vis korrekt usikker status for bakgrunnsjobb. */
+/* V0052: Behold butikkvalg ved GPS/API-feil og vis korrekt usikker status for bakgrunnsjobb. */
 /* V0050: Kundeavis for aktiv butikkjede, ved siden av logoen. */
 .store-match-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:0 0 auto;}
 .store-kundeavis-link{color:var(--link);font-weight:bold;font-size:14px;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;}
@@ -1598,6 +1598,22 @@ function apiAccessBootstrapMessage(hasCachedList){
     ? "Kunne ikke oppdatere – viser sist lagrede handleliste."
     : "Handlelisten trenger én gangs tilgang til API-et på denne enheten.";
   return `${intro}<br><br><button class="action-button primary" type="button" onclick="openApiAccessBootstrap()">Aktiver tilgang</button>`;
+}
+function isShoppingTransportOrAccessError(error){
+  const code=Number(error&&error.httpStatus||0);
+  const message=String(error&&error.message||error||"").toLowerCase();
+  return [401,403].includes(code) || (!code && (
+    message.includes("load failed") || message.includes("failed to fetch") ||
+    message.includes("network") || message.includes("nettverk") ||
+    message.includes("cors") || message.includes("access")
+  ));
+}
+function shoppingApiRecoveryHtml(error){
+  if(!isShoppingTransportOrAccessError(error))return "";
+  return '<div style="margin-top:12px">API-et svarte ikke på forespørselen fra denne appvisningen. ' +
+    'Dette kan skyldes innlogging, nettlesertilgang eller nettverket. ' +
+    'Prøv å åpne API-tilgangen i Safari, gå tilbake og trykk Oppdater butikk på nytt.</div>' +
+    '<button type="button" class="action-button primary" style="margin-top:10px" onclick="event.stopPropagation();openApiAccessBootstrap()">Åpne API-tilgang</button>';
 }
 function openApiAccessBootstrap(){
   rememberApiAccessBootstrapPending(true);
@@ -3289,7 +3305,7 @@ async function checkCurrentStore(silent, options){
   // Hver kjøring får en ID, og bare den nyeste får oppdatere butikk/status.
   const requestId=++storeMatchRequestId;
   const explicitRefresh=!silent;
-  // V0051: Ta vare på siste gyldige butikkvalg mens GPS/API forsøkes oppdatert.
+  // V0052: Ta vare på siste gyldige butikkvalg mens GPS/API forsøkes oppdatert.
   // En nettverksfeil må ikke slette et fungerende manuelt eller automatisk valg.
   const previousStoreLock=explicitRefresh?readShoppingStoreLock():null;
   if(explicitRefresh){
@@ -3341,10 +3357,9 @@ async function checkCurrentStore(silent, options){
       setStatus("Oppdaterer butikk: GPS-posisjon er hentet. Søker etter nærmeste butikk...");
     }
 
-    // GPS-historikken er en egen registrering og skal ikke være avhengig av at
-    // butikkmatchen lykkes. Vent på forsøket før butikksøket fortsetter, slik at
-    // posisjonen ikke går tapt ved sidebytte eller en senere fetch-feil.
-    await logGpsHistoryForStoreLookup(location, silent);
+    // V0052: Worker V261 lagrer allerede GPS-historikk som del av
+    // /shopping/store-match. Unngå en separat, blokkerende POST før butikkoppslaget.
+    // Ingen ekstra GPS-logg sendes her, slik at vi ikke lager dubletter.
 
     let data=await fetchJsonWithRetry(`${API_BASE}/shopping/store-match`,{
       method:"POST",
@@ -3383,13 +3398,14 @@ async function checkCurrentStore(silent, options){
     }
   }catch(error){
     if(requestId===storeMatchRequestId){
-      // V0051: Foregående kjede er fortsatt valgt. Det er bare det nye GPS/API-oppslaget som feilet.
+      // V0052: Foregående kjede er fortsatt valgt. Det er bare det nye GPS/API-oppslaget som feilet.
       const hasPreviousStore=!!(previousStoreLock&&previousStoreLock.data);
       const fallbackHint=hasPreviousStore
         ? "<br><br>Forrige butikkvalg er beholdt. Prøv Oppdater butikk igjen når forbindelsen fungerer."
         : "<br><br>Du kan velge butikkjede manuelt hvis automatisk butikksøk ikke fungerer.";
-      setStoreMatchStatus(`Kunne ikke sjekke butikk.<br><br>${esc(error.message)}${fallbackHint}`, "error");
-      if(!silent)setStatus(`Kunne ikke oppdatere butikk.<br><br>${esc(error.message)}${fallbackHint}`, "error",{skipErrorLog:true});
+      const recovery=shoppingApiRecoveryHtml(error);
+      setStoreMatchStatus(`Kunne ikke sjekke butikk.<br><br>${esc(error.message)}${fallbackHint}${recovery}`, "error");
+      if(!silent)setStatus(`Kunne ikke oppdatere butikk.<br><br>${esc(error.message)}${fallbackHint}${recovery}`, "error",{skipErrorLog:true});
       void logHandlelisteError({
         name:"Kunne ikke søke etter nærmeste butikk",
         errorType:"Store lookup",
@@ -3847,10 +3863,10 @@ async function pollShoppingFinishWorkflow(instanceId,options={}){
     window.setTimeout(()=>pollShoppingFinishWorkflow(instanceId,{quiet:false}),2500);
     return result;
   }catch(error){
-    // V0051: Nettverksfeil betyr at vi ikke kjenner status. Ikke meld suksess
+    // V0052: Nettverksfeil betyr at vi ikke kjenner status. Ikke meld suksess
     // eller at jobben sikkert fortsetter. Behold lokalt lagret Workflow-ID.
     if(!quiet && !storeMatchRunning){
-      setStatus("Kunne ikke kontrollere status for tidligere påbegynt handel.<br>Ingen ny avslutning er startet. Jobb-ID er beholdt lokalt, men det er foreløpig ukjent om Cloudflare-jobben er fullført.<br>Kontroller status når API-forbindelsen er tilbake.","error",{skipErrorLog:true});
+      setStatus("Kunne ikke kontrollere status for tidligere påbegynt handel.<br>Ingen ny avslutning er startet. Jobb-ID er beholdt lokalt, men det er foreløpig ukjent om Cloudflare-jobben er fullført.<br>Kontroller status når API-forbindelsen er tilbake."+shoppingApiRecoveryHtml(error),"error",{skipErrorLog:true});
     }
     window.setTimeout(()=>pollShoppingFinishWorkflow(instanceId,{quiet:false}),15000);
     return null;
@@ -4227,7 +4243,7 @@ loadItems().then(()=>maybeResumeShoppingFinishWorkflow()).catch(error=>{ if(!sho
   },1000);
 })();
 </script>
-<div>V0051</div><script src="handleliste-item-dialog.js?v=6"></script>
+<div>V0052</div><script src="handleliste-item-dialog.js?v=6"></script>
 <script>
 HandlelisteItemDialog.configure({
   apiBase: API_BASE,
