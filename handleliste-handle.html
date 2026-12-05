@@ -3,6 +3,7 @@
 .store-match-text{min-width:0;flex:1;}
 .store-logo{max-width:104px;max-height:38px;object-fit:contain;border-radius:6px;background:#fff;padding:4px;border:1px solid var(--border);}
 @media(max-width:700px){.store-match-line{gap:8px;}.store-logo{max-width:82px;max-height:32px;padding:3px;}}
+/* V0051: Behold butikkvalg ved GPS/API-feil og vis korrekt usikker status for bakgrunnsjobb. */
 /* V0050: Kundeavis for aktiv butikkjede, ved siden av logoen. */
 .store-match-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:0 0 auto;}
 .store-kundeavis-link{color:var(--link);font-weight:bold;font-size:14px;text-decoration:underline;text-underline-offset:2px;white-space:nowrap;}
@@ -3288,8 +3289,11 @@ async function checkCurrentStore(silent, options){
   // Hver kjøring får en ID, og bare den nyeste får oppdatere butikk/status.
   const requestId=++storeMatchRequestId;
   const explicitRefresh=!silent;
+  // V0051: Ta vare på siste gyldige butikkvalg mens GPS/API forsøkes oppdatert.
+  // En nettverksfeil må ikke slette et fungerende manuelt eller automatisk valg.
+  const previousStoreLock=explicitRefresh?readShoppingStoreLock():null;
   if(explicitRefresh){
-    clearShoppingStoreLock();
+    // Ikke fjern forrige lås før et nytt og gyldig butikktreff faktisk er mottatt.
   }else{
     const lock=readShoppingStoreLock();
     if(lock){
@@ -3363,7 +3367,12 @@ async function checkCurrentStore(silent, options){
       return;
     }
     applyShoppingStoreMatchData(data);
-    writeShoppingStoreLock(data);
+    // Et vellykket nytt søk uten treff skal ikke gjenopprette en gammel butikk ved neste åpning.
+    if(getActualStoreChain(data) && (data.storeName || (data.store&&data.store.name) || data.manualChain)){
+      writeShoppingStoreLock(data);
+    }else if(explicitRefresh){
+      clearShoppingStoreLock();
+    }
 
     if(!silent){
       const storeName=String((data&&data.storeName)||(data&&data.store&&data.store.name)||"").trim();
@@ -3374,8 +3383,13 @@ async function checkCurrentStore(silent, options){
     }
   }catch(error){
     if(requestId===storeMatchRequestId){
-      setStoreMatchStatus(`Kunne ikke sjekke butikk.<br><br>${esc(error.message)}`, "error");
-      if(!silent)setStatus(`Kunne ikke oppdatere butikk.<br><br>${esc(error.message)}`, "error",{skipErrorLog:true});
+      // V0051: Foregående kjede er fortsatt valgt. Det er bare det nye GPS/API-oppslaget som feilet.
+      const hasPreviousStore=!!(previousStoreLock&&previousStoreLock.data);
+      const fallbackHint=hasPreviousStore
+        ? "<br><br>Forrige butikkvalg er beholdt. Prøv Oppdater butikk igjen når forbindelsen fungerer."
+        : "<br><br>Du kan velge butikkjede manuelt hvis automatisk butikksøk ikke fungerer.";
+      setStoreMatchStatus(`Kunne ikke sjekke butikk.<br><br>${esc(error.message)}${fallbackHint}`, "error");
+      if(!silent)setStatus(`Kunne ikke oppdatere butikk.<br><br>${esc(error.message)}${fallbackHint}`, "error",{skipErrorLog:true});
       void logHandlelisteError({
         name:"Kunne ikke søke etter nærmeste butikk",
         errorType:"Store lookup",
@@ -3826,15 +3840,19 @@ async function pollShoppingFinishWorkflow(instanceId,options={}){
 
     const processed=Number(status.processedCount||0);
     const total=Number(status.itemCount||status.requestedCount||0);
-    if(!quiet){
+    if(!quiet && !storeMatchRunning){
       setStatus(`Handelen avsluttes i bakgrunnen.${total?` ${processed} av ${total} varer er registrert.`:""}<br>Du kan forlate siden.`,"success",{keepProgress:true});
       setShoppingFinishProgress(processed,total);
     }
     window.setTimeout(()=>pollShoppingFinishWorkflow(instanceId,{quiet:false}),2500);
     return result;
   }catch(error){
-    if(!quiet)setStatus("Handelen avsluttes i bakgrunnen. Status kunne ikke hentes akkurat nå, men jobben fortsetter hos Cloudflare.","success");
-    window.setTimeout(()=>pollShoppingFinishWorkflow(instanceId,{quiet:false}),5000);
+    // V0051: Nettverksfeil betyr at vi ikke kjenner status. Ikke meld suksess
+    // eller at jobben sikkert fortsetter. Behold lokalt lagret Workflow-ID.
+    if(!quiet && !storeMatchRunning){
+      setStatus("Kunne ikke kontrollere status for tidligere påbegynt handel.<br>Ingen ny avslutning er startet. Jobb-ID er beholdt lokalt, men det er foreløpig ukjent om Cloudflare-jobben er fullført.<br>Kontroller status når API-forbindelsen er tilbake.","error",{skipErrorLog:true});
+    }
+    window.setTimeout(()=>pollShoppingFinishWorkflow(instanceId,{quiet:false}),15000);
     return null;
   }
 }
@@ -4209,7 +4227,7 @@ loadItems().then(()=>maybeResumeShoppingFinishWorkflow()).catch(error=>{ if(!sho
   },1000);
 })();
 </script>
-<div>V0050</div><script src="handleliste-item-dialog.js?v=6"></script>
+<div>V0051</div><script src="handleliste-item-dialog.js?v=6"></script>
 <script>
 HandlelisteItemDialog.configure({
   apiBase: API_BASE,
