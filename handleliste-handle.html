@@ -3,6 +3,12 @@
 .store-match-text{min-width:0;flex:1;}
 .store-logo{max-width:104px;max-height:38px;object-fit:contain;border-radius:6px;background:#fff;padding:4px;border:1px solid var(--border);}
 @media(max-width:700px){.store-match-line{gap:8px;}.store-logo{max-width:82px;max-height:32px;padding:3px;}}
+/* V0054: Diskret, separat status for tidligere avslutningsjobb. */
+.shopping-finish-monitor{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:7px;padding-top:6px;border-top:1px solid var(--border);font-size:12px;line-height:1.35;color:var(--muted)}
+.shopping-finish-monitor[hidden]{display:none!important}
+.shopping-finish-monitor-retry{border:1px solid var(--border);border-radius:6px;background:var(--button);color:var(--text);font-size:12px;padding:5px 9px;min-height:27px;cursor:pointer}
+.shopping-finish-monitor-retry:disabled{opacity:.5;cursor:wait}
+/* V0054: Diskret Workflow-status, kontroll på nytt ved nettverkstilgang, ingen duplisert avslutning. */
 /* V0053: Skrivebeskyttet API-diagnostikk ved feil; skill bekreftet auth-feil fra nettverk/CORS. */
 /* V0050: Kundeavis for aktiv butikkjede, ved siden av logoen. */
 .store-match-actions{display:flex;align-items:center;justify-content:flex-end;gap:12px;flex:0 0 auto;}
@@ -1078,7 +1084,7 @@ window.toggleHandleSize=function(){
   }catch(e){}
 };
 document.addEventListener("DOMContentLoaded", window.applyHandleSizeState);
-</script><div class="container"><div class="header page-icon-spacer-title"><h1 class="site-title">Handleliste</h1><div class="subtitle">Handle</div><div class="top-buttons handleliste-shared-top-menu" id="handlelisteTopMenu"></div></div><div class="card"><div class="toolbar space"><div class="toolbar-left"><button class="action-button primary" type="button" onclick="HandlelisteItemDialog.open()">Legg til vare</button><a class="action-button" href="handleliste-rediger.html">Rediger varer</a></div><div class="toolbar-right"><button class="action-button" id="activateStandardNotificationButton" type="button" onclick="toggleStandardNotification()" title="Aktiver varsling før handling med lagret varslingsoppsett">Aktiver varsling før handling</button><button class="action-button gps-button" id="updateStoreButton" type="button" title="Oppdater butikkforslag"><span class="btn-icon" aria-hidden="true"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Oppdater butikk</button><button class="action-button primary finish-icon-button" id="finishButton" type="button" onclick="finishShopping()"><span class="btn-icon" aria-hidden="true"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.2 2.2 4.8-5"></path></svg></span>Avslutt handel</button></div></div></div><div class="card shopping-area-card"><div class="shopping-area-title">Velg butikk / handelstype</div><div class="shopping-area-buttons" id="shoppingAreaButtons"></div><div class="shopping-area-lock-note" id="shoppingAreaLockNote"></div></div><div class="card chain-selectable" id="storeMatchCard" style="display:none;" role="button" tabindex="0" title="Trykk for å velge matvarekjede" aria-label="Velg matvarekjede" onclick="openManualChainModalFromStatus(event)" onkeydown="handleStoreMatchCardKeydown(event)"><div id="storeMatchStatus" class="status"></div></div><div class="card"><div id="status" class="status">Laster...</div></div><div class="card" id="toggleAllCard"><div class="toolbar"><div class="toolbar-left"><button class="action-button" id="toggleAllButton" type="button" onclick="toggleAllBought()" title="Merk eller avmerk alle varer">Merk alle</button></div></div></div><div class="card"><div id="shoppingList"></div></div></div>
+</script><div class="container"><div class="header page-icon-spacer-title"><h1 class="site-title">Handleliste</h1><div class="subtitle">Handle</div><div class="top-buttons handleliste-shared-top-menu" id="handlelisteTopMenu"></div></div><div class="card"><div class="toolbar space"><div class="toolbar-left"><button class="action-button primary" type="button" onclick="HandlelisteItemDialog.open()">Legg til vare</button><a class="action-button" href="handleliste-rediger.html">Rediger varer</a></div><div class="toolbar-right"><button class="action-button" id="activateStandardNotificationButton" type="button" onclick="toggleStandardNotification()" title="Aktiver varsling før handling med lagret varslingsoppsett">Aktiver varsling før handling</button><button class="action-button gps-button" id="updateStoreButton" type="button" title="Oppdater butikkforslag"><span class="btn-icon" aria-hidden="true"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Oppdater butikk</button><button class="action-button primary finish-icon-button" id="finishButton" type="button" onclick="finishShopping()"><span class="btn-icon" aria-hidden="true"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.2 2.2 4.8-5"></path></svg></span>Avslutt handel</button></div></div></div><div class="card shopping-area-card"><div class="shopping-area-title">Velg butikk / handelstype</div><div class="shopping-area-buttons" id="shoppingAreaButtons"></div><div class="shopping-area-lock-note" id="shoppingAreaLockNote"></div></div><div class="card chain-selectable" id="storeMatchCard" style="display:none;" role="button" tabindex="0" title="Trykk for å velge matvarekjede" aria-label="Velg matvarekjede" onclick="openManualChainModalFromStatus(event)" onkeydown="handleStoreMatchCardKeydown(event)"><div id="storeMatchStatus" class="status"></div></div><div class="card"><div id="status" class="status">Laster...</div><div id="shoppingFinishMonitor" class="shopping-finish-monitor" hidden><span id="shoppingFinishMonitorText" role="status" aria-live="polite"></span><button id="shoppingFinishMonitorRetry" class="shopping-finish-monitor-retry" type="button" onclick="retryPendingShoppingFinishWorkflow()">Kontroller nå</button></div></div><div class="card" id="toggleAllCard"><div class="toolbar"><div class="toolbar-left"><button class="action-button" id="toggleAllButton" type="button" onclick="toggleAllBought()" title="Merk eller avmerk alle varer">Merk alle</button></div></div></div><div class="card"><div id="shoppingList"></div></div></div>
 <button class="payment-app-float" id="paymentAppFloatButton" type="button" onclick="openCurrentPaymentApp()" aria-label="Åpne betalingsapp">Åpne betalingsapp</button>
 <div class="modal" id="itemImageModal" onclick="handleImageModalBackdrop(event)"><div class="modal-content" onclick="event.stopPropagation();"><div class="modal-header"><div class="modal-title" id="itemImageModalTitle">Varebilde</div><button class="modal-close" type="button" onclick="closeItemImageModal()">×</button></div><img class="image-viewer-img" id="itemImageModalImg" alt="Varebilde"></div></div>
 
@@ -3905,59 +3911,163 @@ function workflowStatusName(result){
   return String(status&&status.status||"");
 }
 
+// V0054: Den gamle Workflow-ID-en er sannhetskilden. Ingen nettverksfeil
+// skal slette den, starte en ny jobb eller forveksles med en stoppet jobb.
+let shoppingFinishPollTimer=null;
+let shoppingFinishPollPromise=null;
+let shoppingFinishPollInstanceId="";
+let shoppingFinishPollFailures=0;
+let shoppingFinishPollNextAt=0;
+
+function updateShoppingFinishMonitor(message, showRetry=true){
+  const monitor=document.getElementById("shoppingFinishMonitor");
+  const label=document.getElementById("shoppingFinishMonitorText");
+  const button=document.getElementById("shoppingFinishMonitorRetry");
+  if(!monitor || !label || !button)return;
+  if(!message){
+    monitor.hidden=true;
+    label.textContent="";
+    return;
+  }
+  monitor.hidden=false;
+  label.textContent=message;
+  button.hidden=!showRetry;
+  button.disabled=!!shoppingFinishPollPromise;
+}
+
+function scheduleShoppingFinishWorkflowPoll(instanceId, quiet, delayMs){
+  if(shoppingFinishPollTimer!==null)window.clearTimeout(shoppingFinishPollTimer);
+  const pending=readPendingShoppingFinishWorkflow();
+  if(!pending || String(pending.instanceId||"")!==String(instanceId)){
+    shoppingFinishPollTimer=null;
+    return;
+  }
+  const delay=Math.max(1000,Number(delayMs)||1000);
+  shoppingFinishPollNextAt=Date.now()+delay;
+  shoppingFinishPollTimer=window.setTimeout(()=>{
+    shoppingFinishPollTimer=null;
+    void pollShoppingFinishWorkflow(instanceId,{quiet});
+  },delay);
+}
+
+function resetShoppingFinishWorkflowPoll(){
+  if(shoppingFinishPollTimer!==null)window.clearTimeout(shoppingFinishPollTimer);
+  shoppingFinishPollTimer=null;
+  shoppingFinishPollNextAt=0;
+  shoppingFinishPollFailures=0;
+  updateShoppingFinishMonitor("");
+}
+
 async function pollShoppingFinishWorkflow(instanceId,options={}){
   const quiet=!!options.quiet;
-  try{
-    const result=await fetchJson(`${API_BASE}/shopping/finish-workflow/status?id=${encodeURIComponent(instanceId)}`);
-    const statusName=workflowStatusName(result);
-    const status=result&&result.status||{};
+  const pendingBefore=readPendingShoppingFinishWorkflow();
+  if(!instanceId || !pendingBefore || String(pendingBefore.instanceId||"")!==String(instanceId))return null;
+  if(["errored","terminated"].includes(String(pendingBefore.status||"")))return null;
+  // Bare én statusforespørsel per Workflow-ID om gangen.
+  if(shoppingFinishPollPromise)return shoppingFinishPollPromise;
+  shoppingFinishPollInstanceId=String(instanceId);
+  const work=(async()=>{
+    try{
+      const result=await fetchJson(`${API_BASE}/shopping/finish-workflow/status?id=${encodeURIComponent(instanceId)}`);
+      const statusName=workflowStatusName(result);
+      const status=result&&result.status||{};
+      shoppingFinishPollFailures=0;
 
-    if(statusName==="complete"){
-      writePendingShoppingFinishWorkflow(null);
-      try{await loadItems();}catch(error){}
-      const count=Number(status.processedCount||status.requestedCount||0);
-      const total=Number(status.itemCount||status.requestedCount||count||0);
-      setStatus(`Handelen er avsluttet.${count?` ${count} varer ble lagret som handlet.`:""}`,"success",{keepProgress:true});
-      setShoppingFinishProgress(total,total);
-      return result;
-    }
+      if(statusName==="complete"){
+        writePendingShoppingFinishWorkflow(null);
+        resetShoppingFinishWorkflowPoll();
+        try{await loadItems();}catch(error){}
+        const count=Number(status.processedCount||status.requestedCount||0);
+        const total=Number(status.itemCount||status.requestedCount||count||0);
+        setStatus(`Handelen er avsluttet.${count?` ${count} varer ble lagret som handlet.`:""}`,"success",{keepProgress:true});
+        setShoppingFinishProgress(total,total);
+        return result;
+      }
 
-    if(statusName==="errored"||statusName==="terminated"){
-      const pending=readPendingShoppingFinishWorkflow()||{};
-      writePendingShoppingFinishWorkflow({...pending,instanceId,status:statusName,error:String(status.error&&status.error.message||status.error||"")});
-      try{await loadItems();}catch(error){}
-      const message=String(status.error&&status.error.message||status.error||"Bakgrunnsjobben stoppet.");
+      if(statusName==="errored"||statusName==="terminated"){
+        resetShoppingFinishWorkflowPoll();
+        const pending=readPendingShoppingFinishWorkflow()||{};
+        writePendingShoppingFinishWorkflow({...pending,instanceId,status:statusName,error:String(status.error&&status.error.message||status.error||"")});
+        try{await loadItems();}catch(error){}
+        const message=String(status.error&&status.error.message||status.error||"Bakgrunnsjobben stoppet.");
+        const processed=Number(status.processedCount||0);
+        const total=Number(status.itemCount||status.requestedCount||pending.itemCount||0);
+        setStatus(`Kunne ikke fullføre handelen i bakgrunnen.${total?` ${processed} av ${total} varer ble registrert før jobben stoppet.`:""}<br>${esc(message)}<br>Du kan trykke Avslutt handel igjen for å fortsette. Allerede registrerte varer blir ikke duplisert.`,"error",{keepProgress:true});
+        setShoppingFinishProgress(processed,total);
+        await logShoppingFinishError(new Error(message),{action:"workflow-status",instanceId,status:statusName,processedCount:processed,itemCount:total});
+        return result;
+      }
+
       const processed=Number(status.processedCount||0);
-      const total=Number(status.itemCount||status.requestedCount||pending.itemCount||0);
-      setStatus(`Kunne ikke fullføre handelen i bakgrunnen.${total?` ${processed} av ${total} varer ble registrert før jobben stoppet.`:""}<br>${esc(message)}<br>Du kan trykke Avslutt handel igjen for å fortsette. Allerede registrerte varer blir ikke duplisert.`,"error",{keepProgress:true});
-      setShoppingFinishProgress(processed,total);
-      await logShoppingFinishError(new Error(message),{action:"workflow-status",instanceId,status:statusName,processedCount:processed,itemCount:total});
+      const total=Number(status.itemCount||status.requestedCount||pendingBefore.itemCount||0);
+      if(quiet || storeMatchRunning){
+        updateShoppingFinishMonitor(`Tidligere handel: ${total?`${processed} av ${total} registrert`:"avslutning pågår"}. Kontrolleres automatisk.`,false);
+      }else{
+        updateShoppingFinishMonitor("");
+        setStatus(`Handelen avsluttes i bakgrunnen.${total?` ${processed} av ${total} varer er registrert.`:""}<br>Du kan forlate siden.`,"success",{keepProgress:true});
+        setShoppingFinishProgress(processed,total);
+      }
+      scheduleShoppingFinishWorkflowPoll(instanceId,quiet,2500);
       return result;
+    }catch(error){
+      // Ikke kall dette «utlogget» ved Load failed: HTTP-status er ukjent.
+      // Forventede tilkoblingsfeil vises diskret, uten ny feil i hovedstatusfeltet.
+      shoppingFinishPollFailures+=1;
+      const delay=Math.min(300000,30000*Math.pow(2,Math.min(4,shoppingFinishPollFailures-1)));
+      updateShoppingFinishMonitor(`Tidligere handel: status ikke bekreftet. Ny kontroll om ${Math.round(delay/1000)} sek.`,true);
+      scheduleShoppingFinishWorkflowPoll(instanceId,true,delay);
+      return null;
     }
-
-    const processed=Number(status.processedCount||0);
-    const total=Number(status.itemCount||status.requestedCount||0);
-    if(!quiet && !storeMatchRunning){
-      setStatus(`Handelen avsluttes i bakgrunnen.${total?` ${processed} av ${total} varer er registrert.`:""}<br>Du kan forlate siden.`,"success",{keepProgress:true});
-      setShoppingFinishProgress(processed,total);
-    }
-    window.setTimeout(()=>pollShoppingFinishWorkflow(instanceId,{quiet:false}),2500);
-    return result;
-  }catch(error){
-    // V0052: Nettverksfeil betyr at vi ikke kjenner status. Ikke meld suksess
-    // eller at jobben sikkert fortsetter. Behold lokalt lagret Workflow-ID.
-    if(!quiet && !storeMatchRunning){
-      const diagnostic=isShoppingTransportOrAccessError(error) ? await diagnoseShoppingApiAccess() : null;
-      setStatus("Kunne ikke kontrollere status for tidligere påbegynt handel.<br>Ingen ny avslutning er startet. Jobb-ID er beholdt lokalt, men det er foreløpig ukjent om Cloudflare-jobben er fullført.<br>Kontroller status når API-forbindelsen er tilbake."+shoppingApiRecoveryHtml(error,diagnostic),"error",{skipErrorLog:true});
-    }
-    window.setTimeout(()=>pollShoppingFinishWorkflow(instanceId,{quiet:false}),15000);
-    return null;
+  })();
+  shoppingFinishPollPromise=work;
+  const retryBtn=document.getElementById("shoppingFinishMonitorRetry");
+  if(retryBtn)retryBtn.disabled=true;
+  try{return await work;}
+  finally{
+    shoppingFinishPollPromise=null;
+    shoppingFinishPollInstanceId="";
+    if(retryBtn)retryBtn.disabled=false;
   }
 }
+
+function retryPendingShoppingFinishWorkflow(){
+  const pending=readPendingShoppingFinishWorkflow();
+  if(!pending || !pending.instanceId || ["errored","terminated"].includes(String(pending.status||"")))return;
+  if(shoppingFinishPollPromise)return;
+  if(shoppingFinishPollTimer!==null)window.clearTimeout(shoppingFinishPollTimer);
+  shoppingFinishPollTimer=null;
+  updateShoppingFinishMonitor("Kontrollerer status for tidligere handel …",true);
+  void pollShoppingFinishWorkflow(pending.instanceId,{quiet:true});
+}
+
+// Når tilkobling er gjenopprettet eller appen åpnes igjen, kan vi forsøke tidligere
+// enn neste tidsstyrte kontroll. Ikke spam API-et ved hyppige appbytter.
+let shoppingFinishWakeAttemptAt=0;
+function maybeRetryShoppingFinishWorkflowOnWake(){
+  const pending=readPendingShoppingFinishWorkflow();
+  if(!pending || !pending.instanceId || ["errored","terminated"].includes(String(pending.status||"")))return;
+  if(shoppingFinishPollPromise || !navigator.onLine || document.visibilityState==="hidden")return;
+  const now=Date.now();
+  if(now-shoppingFinishWakeAttemptAt<15000)return;
+  if(shoppingFinishPollFailures>0 || (shoppingFinishPollNextAt && now>=shoppingFinishPollNextAt)){
+    shoppingFinishWakeAttemptAt=now;
+    retryPendingShoppingFinishWorkflow();
+  }
+}
+window.addEventListener("online",maybeRetryShoppingFinishWorkflowOnWake);
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible")maybeRetryShoppingFinishWorkflowOnWake();
+});
 
 async function finishShopping(){
   if(!SHOPPING_FINISH_WORKFLOW_ENABLED){
     return finishShoppingLegacy();
+  }
+  const alreadyPending=readPendingShoppingFinishWorkflow();
+  if(alreadyPending && alreadyPending.instanceId && !["errored","terminated"].includes(String(alreadyPending.status||""))){
+    updateShoppingFinishMonitor("En tidligere handelsavslutning må bekreftes før en ny kan startes.",true);
+    retryPendingShoppingFinishWorkflow();
+    return;
   }
 
   if(!boughtIds.size){
@@ -4028,6 +4138,7 @@ async function finishShopping(){
       chain:String(currentStoreChain||"").trim()
     };
 
+    resetShoppingFinishWorkflowPoll();
     writePendingShoppingFinishWorkflow({
       instanceId:data.instanceId,
       boughtAt:data.boughtAt||boughtAt,
@@ -4065,9 +4176,8 @@ async function maybeResumeShoppingFinishWorkflow(){
   const pending=readPendingShoppingFinishWorkflow();
   if(!pending||!pending.instanceId)return;
   if(pending.paymentApp&&pending.paymentApp.enabled&&pending.paymentApp.url)showPaymentAppFloat(pending.paymentApp);
-  setStatus("En handel avsluttes fortsatt i bakgrunnen. Henter status...","success",{keepProgress:true});
-  setShoppingFinishProgress(0,Number(pending.itemCount||0));
-  await pollShoppingFinishWorkflow(pending.instanceId,{quiet:false});
+  updateShoppingFinishMonitor("Kontrollerer status for tidligere påbegynt handel …",true);
+  await pollShoppingFinishWorkflow(pending.instanceId,{quiet:true});
 }
 
 document.addEventListener("keydown",event=>{
@@ -4325,7 +4435,7 @@ loadItems().then(()=>maybeResumeShoppingFinishWorkflow()).catch(error=>{ if(!sho
   },1000);
 })();
 </script>
-<div>V0053</div><script src="handleliste-item-dialog.js?v=6"></script>
+<div>V0054</div><script src="handleliste-item-dialog.js?v=6"></script>
 <script>
 HandlelisteItemDialog.configure({
   apiBase: API_BASE,
