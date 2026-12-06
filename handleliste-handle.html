@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="no"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Handleliste - Handle</title><!-- version: Handle V0058 | based-on: V0057 complete package; package V0026_V0058 --><style>
+<!DOCTYPE html><html lang="no"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Handleliste - Handle</title><!-- version: Handle V0059 | based-on: V0058 complete package; package V0026_V0059 --><style>
 :root{--bg:#f2f2f2;--card:#fff;--text:#333;--muted:#667;--border:#ccc;--link:#1f789d;--button:#fff;--button-hover:#e9eef2;--soft:#eaeaea;--success:#72c184;--danger:#d77;}body.dark-mode{--bg:#151515;--card:#242424;--text:#eee;--muted:#bbb;--border:#555;--link:#7cc7e8;--button:#242424;--button-hover:#3a3a3a;--soft:#333;}*{box-sizing:border-box;}body{margin:0;padding:20px;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;}.container{max-width:980px;margin:auto;}.header{text-align:center;margin-bottom:20px;}.site-title{margin:0;font-size:30px;}.subtitle{margin-top:8px;color:var(--muted);font-size:16px;}.top-buttons{display:flex;justify-content:center;align-items:center;gap:10px;margin:14px 0 0;}.top-button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);text-decoration:none;font-size:24px;font-weight:bold;line-height:1;cursor:pointer;}.top-button:hover,.action-button:hover,.owner-button:hover{background:var(--button-hover);}.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:10px;}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}.summary-item{border:1px solid var(--border);border-radius:8px;padding:8px;background:rgba(127,127,127,.05);text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:54px;}.summary-label{color:var(--muted);font-size:12px;margin-bottom:3px;}.summary-value{font-size:18px;font-weight:bold;}.toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;}.toolbar.space{justify-content:space-between;}.toolbar-left,.toolbar-right{display:flex;gap:7px;flex-wrap:wrap;}.action-button,.owner-button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 10px;background:var(--button);border:1px solid var(--border);border-radius:8px;color:var(--text);font-weight:bold;text-decoration:none;cursor:pointer;font-size:14px;}.owner-button.active{background:var(--link);border-color:var(--link);color:#fff;}.primary{background:var(--link);border-color:var(--link);color:#fff;}.action-button:disabled{opacity:.55;cursor:not-allowed;}.status{color:var(--muted);line-height:1.35;font-size:14px;}.status.error{color:var(--danger);}.status.success{color:var(--success);}.store-match-line{display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .store-match-text{min-width:0;flex:1;}
 .store-logo{max-width:104px;max-height:38px;object-fit:contain;border-radius:6px;background:#fff;padding:4px;border:1px solid var(--border);}
@@ -6,6 +6,7 @@
 /* V0056: Info-knapp skjuler detaljert status for tidligere avslutningsjobb. */
 .shopping-finish-monitor{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:7px;padding-top:6px;border-top:1px solid var(--border);font-size:12px;line-height:1.35;color:var(--muted)}
 .shopping-finish-monitor[hidden]{display:none!important}
+#resetShoppingButton[hidden]{display:none!important} /* V0059: Skjul opprydding ved normal handel. */
 .shopping-finish-monitor-main{flex:1 1 220px;min-width:0}
 .shopping-finish-monitor-detail{display:block;margin-top:8px;font-size:12px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere}
 .shopping-finish-monitor-detail[hidden]{display:none!important}
@@ -1092,7 +1093,7 @@ window.toggleHandleSize=function(){
   }catch(e){}
 };
 document.addEventListener("DOMContentLoaded", window.applyHandleSizeState);
-</script><div class="container"><div class="header page-icon-spacer-title"><h1 class="site-title">Handleliste</h1><div class="subtitle">Handle</div><div class="top-buttons handleliste-shared-top-menu" id="handlelisteTopMenu"></div></div><div class="card"><div class="toolbar space"><div class="toolbar-left"><button class="action-button primary" type="button" onclick="HandlelisteItemDialog.open()">Legg til vare</button><a class="action-button" href="handleliste-rediger.html">Rediger varer</a></div><div class="toolbar-right"><button class="action-button" id="activateStandardNotificationButton" type="button" onclick="toggleStandardNotification()" title="Aktiver varsling før handling med lagret varslingsoppsett">Aktiver varsling før handling</button><button class="action-button gps-button" id="updateStoreButton" type="button" title="Oppdater butikkforslag"><span class="btn-icon" aria-hidden="true"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Oppdater butikk</button><button class="action-button primary finish-icon-button" id="finishButton" type="button" onclick="finishShopping()"><span class="btn-icon" aria-hidden="true"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.2 2.2 4.8-5"></path></svg></span>Avslutt handel</button></div></div></div><div class="card shopping-area-card"><div class="shopping-area-title">Velg butikk / handelstype</div><div class="shopping-area-buttons" id="shoppingAreaButtons"></div><div class="shopping-area-lock-note" id="shoppingAreaLockNote"></div></div><div class="card chain-selectable" id="storeMatchCard" style="display:none;" role="button" tabindex="0" title="Trykk for å velge matvarekjede" aria-label="Velg matvarekjede" onclick="openManualChainModalFromStatus(event)" onkeydown="handleStoreMatchCardKeydown(event)"><div id="storeMatchStatus" class="status"></div></div><div class="card"><div id="status" class="status">Laster...</div><div id="shoppingFinishMonitor" class="shopping-finish-monitor" hidden><div class="shopping-finish-monitor-main"><span id="shoppingFinishMonitorText" role="status" aria-live="polite"></span><span id="shoppingFinishMonitorDetail" class="shopping-finish-monitor-detail" hidden></span></div><div class="shopping-finish-monitor-actions"><button id="shoppingFinishMonitorInfo" class="shopping-finish-monitor-icon" type="button" onclick="toggleShoppingFinishMonitorDetail()" title="Vis detaljert status" aria-label="Vis detaljert status" aria-expanded="false" hidden>i</button><button id="shoppingFinishMonitorRetry" class="shopping-finish-monitor-retry" type="button" onclick="retryPendingShoppingFinishWorkflow()">Kontroller nå</button></div></div></div><div class="card" id="toggleAllCard"><div class="toolbar"><div class="toolbar-left"><button class="action-button" id="toggleAllButton" type="button" onclick="toggleAllBought()" title="Merk eller avmerk alle varer">Merk alle</button><button class="action-button" id="resetShoppingButton" type="button" onclick="resetCurrentShopping()" title="Nullstill handelen og fjern alle Handlet-avkrysninger">Nullstill</button></div></div></div><div class="card"><div id="shoppingList"></div></div></div>
+</script><div class="container"><div class="header page-icon-spacer-title"><h1 class="site-title">Handleliste</h1><div class="subtitle">Handle</div><div class="top-buttons handleliste-shared-top-menu" id="handlelisteTopMenu"></div></div><div class="card"><div class="toolbar space"><div class="toolbar-left"><button class="action-button primary" type="button" onclick="HandlelisteItemDialog.open()">Legg til vare</button><a class="action-button" href="handleliste-rediger.html">Rediger varer</a></div><div class="toolbar-right"><button class="action-button" id="activateStandardNotificationButton" type="button" onclick="toggleStandardNotification()" title="Aktiver varsling før handling med lagret varslingsoppsett">Aktiver varsling før handling</button><button class="action-button gps-button" id="updateStoreButton" type="button" title="Oppdater butikkforslag"><span class="btn-icon" aria-hidden="true"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s6-5.2 6-11a6 6 0 1 0-12 0c0 5.8 6 11 6 11z"></path><circle cx="12" cy="10" r="2.2"></circle></svg></span>Oppdater butikk</button><button class="action-button primary finish-icon-button" id="finishButton" type="button" onclick="finishShopping()"><span class="btn-icon" aria-hidden="true"><svg class="" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M8.5 12.5l2.2 2.2 4.8-5"></path></svg></span>Avslutt handel</button></div></div></div><div class="card shopping-area-card"><div class="shopping-area-title">Velg butikk / handelstype</div><div class="shopping-area-buttons" id="shoppingAreaButtons"></div><div class="shopping-area-lock-note" id="shoppingAreaLockNote"></div></div><div class="card chain-selectable" id="storeMatchCard" style="display:none;" role="button" tabindex="0" title="Trykk for å velge matvarekjede" aria-label="Velg matvarekjede" onclick="openManualChainModalFromStatus(event)" onkeydown="handleStoreMatchCardKeydown(event)"><div id="storeMatchStatus" class="status"></div></div><div class="card"><div id="status" class="status">Laster...</div><div id="shoppingFinishMonitor" class="shopping-finish-monitor" hidden><div class="shopping-finish-monitor-main"><span id="shoppingFinishMonitorText" role="status" aria-live="polite"></span><span id="shoppingFinishMonitorDetail" class="shopping-finish-monitor-detail" hidden></span></div><div class="shopping-finish-monitor-actions"><button id="shoppingFinishMonitorInfo" class="shopping-finish-monitor-icon" type="button" onclick="toggleShoppingFinishMonitorDetail()" title="Vis detaljert status" aria-label="Vis detaljert status" aria-expanded="false" hidden>i</button><button id="shoppingFinishMonitorRetry" class="shopping-finish-monitor-retry" type="button" onclick="retryPendingShoppingFinishWorkflow()">Kontroller nå</button></div></div></div><div class="card" id="toggleAllCard"><div class="toolbar"><div class="toolbar-left"><button class="action-button" id="toggleAllButton" type="button" onclick="toggleAllBought()" title="Merk eller avmerk alle varer">Merk alle</button><button class="action-button" id="resetShoppingButton" type="button" hidden onclick="resetCurrentShopping()" title="Nullstill handelen og fjern alle Handlet-avkrysninger">Nullstill</button></div></div></div><div class="card"><div id="shoppingList"></div></div></div>
 <button class="payment-app-float" id="paymentAppFloatButton" type="button" onclick="openCurrentPaymentApp()" aria-label="Åpne betalingsapp">Åpne betalingsapp</button>
 <div class="modal" id="itemImageModal" onclick="handleImageModalBackdrop(event)"><div class="modal-content" onclick="event.stopPropagation();"><div class="modal-header"><div class="modal-title" id="itemImageModalTitle">Varebilde</div><button class="modal-close" type="button" onclick="closeItemImageModal()">×</button></div><img class="image-viewer-img" id="itemImageModalImg" alt="Varebilde"></div></div>
 
@@ -1141,7 +1142,7 @@ const ITEM_ADDED_AT_STORAGE_KEY="kvimarka92ShoppingItemAddedAtV1";
 const NEW_ITEM_ALERT_STORAGE_KEY="kvimarka92ShoppingNewItemAlertSeenV1";
 const SHOPPING_IN_PROGRESS_SINCE_KEY="kvimarka92ShoppingInProgressSinceV1";
 const DEFAULT_TYPES=["Frukt og grønt","Kjøtt og fisk","Brød","Frysevarer","Pålegg","Meieri og egg","Tørrvarer","Drikke","Husholdning","Personlig","Snacks","Annet"];
-const HANDLELISTE_HANDLE_VERSION="v0058-reset-shopping-unblocked";
+const HANDLELISTE_HANDLE_VERSION="v0059-reset-only-on-finish-errors";
 const SHOPPING_AREA_DEFAULT="Matvarer";
 const SHOPPING_AREA_STORAGE_KEY="kvimarka92SelectedShoppingAreaV1";
 const SHOPPING_ACTIVE_AREA_STORAGE_KEY="kvimarka92ActiveShoppingAreaV1";
@@ -2600,7 +2601,7 @@ function render(){
   const toggleAllButton=document.getElementById("toggleAllButton");
   const resetShoppingButton=document.getElementById("resetShoppingButton");
   if(finishButton)finishButton.disabled=shoppingCachePreviewActive||!ordered.length;
-  if(resetShoppingButton)resetShoppingButton.disabled=false; // V0058: Nullstill kan rydde opp også ved tom/ulastet handleliste.
+  if(resetShoppingButton)syncShoppingResetButton(); // V0059: Bare ved feil i handelsavslutning.
   if(toggleAllButton){
     const allBought=ordered.length>0&&ordered.every(item=>boughtIds.has(Number(item.id)));
     toggleAllButton.disabled=shoppingCachePreviewActive||!ordered.length;
@@ -2658,7 +2659,7 @@ function toggleBought(id,checked){
   updateBoughtVisual(numericId,checked);
   saveRememberedBoughtIds();
   const resetButton=document.getElementById("resetShoppingButton");
-  if(resetButton)resetButton.disabled=false; // V0058: Nullstill avhenger ikke av avkryssinger.
+  if(resetButton)syncShoppingResetButton(); // V0059: Ikke vis under vanlig handel.
   updateShoppingInProgressState();
   flushDeferredNewItemPopupIfAllowed();
   queueCurrentItemsAddedAfterActiveContext(items);
@@ -2666,17 +2667,35 @@ function toggleBought(id,checked){
 }
 function toggleAllBought(){const ordered=getOrderedItems();if(!ordered.length)return;const allBought=ordered.every(item=>boughtIds.has(Number(item.id)));if(!allBought && !isShoppingAreaLocked())writeShoppingAreaStorage(SHOPPING_ACTIVE_AREA_STORAGE_KEY,selectedShoppingArea);ordered.forEach(item=>{const id=Number(item.id);if(allBought)boughtIds.delete(id);else boughtIds.add(id);});saveRememberedBoughtIds();updateShoppingInProgressState();flushDeferredNewItemPopupIfAllowed();queueCurrentItemsAddedAfterActiveContext(items);renderShoppingAreaButtons();render();}
 
+// V0059: Nullstill er en feilrettingshandling, ikke en alternativ avslutningsmåte.
+// Den vises bare når den aktuelle avslutningen har en reell feil eller ukjent status.
+let shoppingFinishStartFailed=false;
+function syncShoppingResetButton(){
+  const button=document.getElementById("resetShoppingButton");
+  if(!button)return;
+  const pending=readPendingShoppingFinishWorkflow();
+  const status=String(pending&&pending.status||"").toLowerCase();
+  const workflowError=!!(pending&&pending.instanceId&&(
+    shoppingFinishPollFailures>0 || status==="errored" || status==="terminated" || !!pending.error
+  ));
+  const visible=workflowError||shoppingFinishStartFailed;
+  button.hidden=!visible;
+  button.disabled=!visible;
+}
+
 // V0058: Lokal Nullstill er en eksplisitt oppryddingsfunksjon. Den må alltid
 // kunne brukes, også når alle vareavkrysningene allerede er borte eller API-et
 // er utilgjengelig. Ingen POST/DELETE og ingen endringer i bestilte varer.
 function resetCurrentShopping(){
+  syncShoppingResetButton();
+  if(document.getElementById("resetShoppingButton")?.hidden)return;
   const count=boughtIds.size;
   const pending=readPendingShoppingFinishWorkflow();
   const pendingInstance=String(pending&&pending.instanceId||"");
   const oldStatus=pendingInstance
     ? "\n\nEn tidligere avslutningsjobb ligger fortsatt lokalt. Dens lokale jobb-ID og statusovervåking blir fjernet. Eventuelle endringer som allerede kjører i Cloudflare, blir IKKE avbrutt."
     : "";
-  if(!count && !pendingInstance && !getShoppingInProgressSince() && !readShoppingAreaStorage(SHOPPING_ACTIVE_AREA_STORAGE_KEY)){
+  if(!count && !pendingInstance && !shoppingFinishStartFailed && !getShoppingInProgressSince() && !readShoppingAreaStorage(SHOPPING_ACTIVE_AREA_STORAGE_KEY)){
     setStatus("Handelen er allerede nullstilt. Ingen Handlet-markeringer eller gamle jobbstatuser ligger igjen.","success");
     return;
   }
@@ -2685,6 +2704,7 @@ function resetCurrentShopping(){
   // Pollfunksjonen verifiserer jobb-ID mot lokal pending-status før oppslag,
   // og selve reset gir ingen API-kall / ingen nye jobber.
   resetShoppingFinishWorkflowPoll();
+  shoppingFinishStartFailed=false;
   writePendingShoppingFinishWorkflow(null);
   shoppingFinishMonitorLastResult="";
   shoppingFinishMonitorDetailExpanded=false;
@@ -4022,6 +4042,7 @@ function updateShoppingFinishMonitor(message, showRetry=true, detail){
     label.textContent="";
     shoppingFinishMonitorLastResult="";
     shoppingFinishMonitorDetailExpanded=false;
+    syncShoppingResetButton();
     if(detailEl){detailEl.textContent="";detailEl.hidden=true;}
     if(infoButton){
       infoButton.hidden=true;
@@ -4038,6 +4059,7 @@ function updateShoppingFinishMonitor(message, showRetry=true, detail){
   button.hidden=!showRetry;
   button.disabled=!!shoppingFinishPollPromise || shoppingFinishManualChecking;
   monitor.setAttribute("aria-busy",shoppingFinishPollPromise || shoppingFinishManualChecking ? "true":"false");
+  syncShoppingResetButton();
 }
 
 function scheduleShoppingFinishWorkflowPoll(instanceId, quiet, delayMs){
@@ -4083,6 +4105,7 @@ async function pollShoppingFinishWorkflow(instanceId,options={}){
       const detail=`Siste kontroll: ${shoppingFinishTimestamp()}\nJobb-ID: ${instanceId}\nAPI: /shopping/finish-workflow/status · HTTP 200\nJobbstatus: ${statusName||"ukjent"}\n${status.processedCount!==undefined?`Registrert: ${Number(status.processedCount)||0}`:""}${status.itemCount!==undefined?` / ${Number(status.itemCount)||0}`:""}`;
 
       if(statusName==="complete"){
+        shoppingFinishStartFailed=false;
         writePendingShoppingFinishWorkflow(null);
         resetShoppingFinishWorkflowPoll(true);
         updateShoppingFinishMonitor("Tidligere handel: fullført.",false,detail);
@@ -4206,6 +4229,8 @@ async function finishShopping(){
   }
 
   if(!confirm(`Avslutte handel og lagre ${boughtIds.size} handlet vare${boughtIds.size===1?"":"r"}?`))return;
+  shoppingFinishStartFailed=false;
+  syncShoppingResetButton();
 
   const button=document.getElementById("finishButton");
   button.disabled=true;
@@ -4288,6 +4313,8 @@ async function finishShopping(){
       itemCount:boughtIds.size,
       locationStatus:location&&location.status||""
     });
+    shoppingFinishStartFailed=true;
+    syncShoppingResetButton();
     setStatus(`Kunne ikke starte avslutningen.<br>${esc(error.message)}<br><br>Ingen lokal markering er fjernet. Dagens fallback kan aktiveres ved å sette SHOPPING_FINISH_WORKFLOW_ENABLED=false.`,"error");
   }finally{
     button.disabled=false;
@@ -4297,7 +4324,7 @@ async function finishShopping(){
 
 async function maybeResumeShoppingFinishWorkflow(){
   const pending=readPendingShoppingFinishWorkflow();
-  if(!pending||!pending.instanceId)return;
+  if(!pending||!pending.instanceId){syncShoppingResetButton();return;}
   if(pending.paymentApp&&pending.paymentApp.enabled&&pending.paymentApp.url)showPaymentAppFloat(pending.paymentApp);
   if(["errored","terminated"].includes(String(pending.status||""))){
     updateShoppingFinishMonitor(`Tidligere handel: ${pending.status}.`,false,`Jobb-ID: ${pending.instanceId}\nRegistrert stoppstatus: ${pending.status}\n${pending.error||""}\nJobb-ID-en er beholdt lokalt.`);
@@ -4562,7 +4589,7 @@ loadItems().then(()=>maybeResumeShoppingFinishWorkflow()).catch(error=>{ if(!sho
   },1000);
 })();
 </script>
-<div>V0058</div><script src="handleliste-item-dialog.js?v=6"></script>
+<div>V0059</div><script src="handleliste-item-dialog.js?v=6"></script>
 <script>
 HandlelisteItemDialog.configure({
   apiBase: API_BASE,
