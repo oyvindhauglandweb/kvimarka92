@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="no"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Handleliste - Handle</title><!-- version: Handle V0057 | based-on: complete V0026_V0056; package V0026_V0057 --><style>
+<!DOCTYPE html><html lang="no"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Handleliste - Handle</title><!-- version: Handle V0058 | based-on: V0057 complete package; package V0026_V0058 --><style>
 :root{--bg:#f2f2f2;--card:#fff;--text:#333;--muted:#667;--border:#ccc;--link:#1f789d;--button:#fff;--button-hover:#e9eef2;--soft:#eaeaea;--success:#72c184;--danger:#d77;}body.dark-mode{--bg:#151515;--card:#242424;--text:#eee;--muted:#bbb;--border:#555;--link:#7cc7e8;--button:#242424;--button-hover:#3a3a3a;--soft:#333;}*{box-sizing:border-box;}body{margin:0;padding:20px;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;}.container{max-width:980px;margin:auto;}.header{text-align:center;margin-bottom:20px;}.site-title{margin:0;font-size:30px;}.subtitle{margin-top:8px;color:var(--muted);font-size:16px;}.top-buttons{display:flex;justify-content:center;align-items:center;gap:10px;margin:14px 0 0;}.top-button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--text);text-decoration:none;font-size:24px;font-weight:bold;line-height:1;cursor:pointer;}.top-button:hover,.action-button:hover,.owner-button:hover{background:var(--button-hover);}.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px;margin-bottom:10px;}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}.summary-item{border:1px solid var(--border);border-radius:8px;padding:8px;background:rgba(127,127,127,.05);text-align:center;display:flex;flex-direction:column;justify-content:center;min-height:54px;}.summary-label{color:var(--muted);font-size:12px;margin-bottom:3px;}.summary-value{font-size:18px;font-weight:bold;}.toolbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap;}.toolbar.space{justify-content:space-between;}.toolbar-left,.toolbar-right{display:flex;gap:7px;flex-wrap:wrap;}.action-button,.owner-button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 10px;background:var(--button);border:1px solid var(--border);border-radius:8px;color:var(--text);font-weight:bold;text-decoration:none;cursor:pointer;font-size:14px;}.owner-button.active{background:var(--link);border-color:var(--link);color:#fff;}.primary{background:var(--link);border-color:var(--link);color:#fff;}.action-button:disabled{opacity:.55;cursor:not-allowed;}.status{color:var(--muted);line-height:1.35;font-size:14px;}.status.error{color:var(--danger);}.status.success{color:var(--success);}.store-match-line{display:flex;align-items:center;justify-content:space-between;gap:12px;}
 .store-match-text{min-width:0;flex:1;}
 .store-logo{max-width:104px;max-height:38px;object-fit:contain;border-radius:6px;background:#fff;padding:4px;border:1px solid var(--border);}
@@ -1141,7 +1141,7 @@ const ITEM_ADDED_AT_STORAGE_KEY="kvimarka92ShoppingItemAddedAtV1";
 const NEW_ITEM_ALERT_STORAGE_KEY="kvimarka92ShoppingNewItemAlertSeenV1";
 const SHOPPING_IN_PROGRESS_SINCE_KEY="kvimarka92ShoppingInProgressSinceV1";
 const DEFAULT_TYPES=["Frukt og grønt","Kjøtt og fisk","Brød","Frysevarer","Pålegg","Meieri og egg","Tørrvarer","Drikke","Husholdning","Personlig","Snacks","Annet"];
-const HANDLELISTE_HANDLE_VERSION="v0057-reset-local-shopping";
+const HANDLELISTE_HANDLE_VERSION="v0058-reset-shopping-unblocked";
 const SHOPPING_AREA_DEFAULT="Matvarer";
 const SHOPPING_AREA_STORAGE_KEY="kvimarka92SelectedShoppingAreaV1";
 const SHOPPING_ACTIVE_AREA_STORAGE_KEY="kvimarka92ActiveShoppingAreaV1";
@@ -2600,7 +2600,7 @@ function render(){
   const toggleAllButton=document.getElementById("toggleAllButton");
   const resetShoppingButton=document.getElementById("resetShoppingButton");
   if(finishButton)finishButton.disabled=shoppingCachePreviewActive||!ordered.length;
-  if(resetShoppingButton)resetShoppingButton.disabled=shoppingCachePreviewActive||boughtIds.size===0;
+  if(resetShoppingButton)resetShoppingButton.disabled=false; // V0058: Nullstill kan rydde opp også ved tom/ulastet handleliste.
   if(toggleAllButton){
     const allBought=ordered.length>0&&ordered.every(item=>boughtIds.has(Number(item.id)));
     toggleAllButton.disabled=shoppingCachePreviewActive||!ordered.length;
@@ -2658,7 +2658,7 @@ function toggleBought(id,checked){
   updateBoughtVisual(numericId,checked);
   saveRememberedBoughtIds();
   const resetButton=document.getElementById("resetShoppingButton");
-  if(resetButton)resetButton.disabled=boughtIds.size===0;
+  if(resetButton)resetButton.disabled=false; // V0058: Nullstill avhenger ikke av avkryssinger.
   updateShoppingInProgressState();
   flushDeferredNewItemPopupIfAllowed();
   queueCurrentItemsAddedAfterActiveContext(items);
@@ -2666,25 +2666,34 @@ function toggleBought(id,checked){
 }
 function toggleAllBought(){const ordered=getOrderedItems();if(!ordered.length)return;const allBought=ordered.every(item=>boughtIds.has(Number(item.id)));if(!allBought && !isShoppingAreaLocked())writeShoppingAreaStorage(SHOPPING_ACTIVE_AREA_STORAGE_KEY,selectedShoppingArea);ordered.forEach(item=>{const id=Number(item.id);if(allBought)boughtIds.delete(id);else boughtIds.add(id);});saveRememberedBoughtIds();updateShoppingInProgressState();flushDeferredNewItemPopupIfAllowed();queueCurrentItemsAddedAfterActiveContext(items);renderShoppingAreaButtons();render();}
 
-// V0057: Nullstill bare den lokale handleøkten. Bestilte varer, databasen,
-// tidligere startet bakgrunnsjobb og dens jobb-ID skal ikke påvirkes.
+// V0058: Lokal Nullstill er en eksplisitt oppryddingsfunksjon. Den må alltid
+// kunne brukes, også når alle vareavkrysningene allerede er borte eller API-et
+// er utilgjengelig. Ingen POST/DELETE og ingen endringer i bestilte varer.
 function resetCurrentShopping(){
-  if(shoppingCachePreviewActive){
-    setStatus("Handlelisten er ikke oppdatert ennå. Nullstilling er deaktivert til tilkoblingen er tilbake.","error");
-    return;
-  }
   const count=boughtIds.size;
-  if(count===0){
-    setStatus("Ingen Handlet-markeringer å nullstille.","success");
+  const pending=readPendingShoppingFinishWorkflow();
+  const pendingInstance=String(pending&&pending.instanceId||"");
+  const oldStatus=pendingInstance
+    ? "\n\nEn tidligere avslutningsjobb ligger fortsatt lokalt. Dens lokale jobb-ID og statusovervåking blir fjernet. Eventuelle endringer som allerede kjører i Cloudflare, blir IKKE avbrutt."
+    : "";
+  if(!count && !pendingInstance && !getShoppingInProgressSince() && !readShoppingAreaStorage(SHOPPING_ACTIVE_AREA_STORAGE_KEY)){
+    setStatus("Handelen er allerede nullstilt. Ingen Handlet-markeringer eller gamle jobbstatuser ligger igjen.","success");
     return;
   }
-  if(!confirm(`Nullstille handelen?\n\n${count} Handlet-markering${count===1?"":"er"} fjernes fra alle butikkgrupper. Varene beholdes i handlelisten, og ingen informasjon slettes i databasen.`))return;
+  if(!confirm(`Nullstille handelen?\n\n${count} Handlet-markering${count===1?"":"er"} fjernes. Alle bestilte varer beholdes.${oldStatus}`))return;
+  // Dersom en statusforespørsel allerede er i gang, kan den fortsatt returnere.
+  // Pollfunksjonen verifiserer jobb-ID mot lokal pending-status før oppslag,
+  // og selve reset gir ingen API-kall / ingen nye jobber.
+  resetShoppingFinishWorkflowPoll();
+  writePendingShoppingFinishWorkflow(null);
+  shoppingFinishMonitorLastResult="";
+  shoppingFinishMonitorDetailExpanded=false;
+  updateShoppingFinishMonitor("");
   clearRememberedBoughtIds();
   updateShoppingInProgressState();
   renderShoppingAreaButtons();
   render();
-  showPlacementStatus();
-  setStatus(`Handelen er nullstilt. ${count} Handlet-markering${count===1?" er":"er er"} fjernet. Varene ligger fortsatt i handlelisten.`,"success");
+  setStatus(`Handelen er nullstilt. ${count} Handlet-markering${count===1?"":"er"} fjernet. Alle bestilte varer er beholdt.${pendingInstance?" Tidligere lokal jobbstatus er ryddet bort.":""}`,"success");
 }
 async function loadItems(options){const silent=!!(options&&options.silent);updateNewItemDebug({loadItems:silent?"silent polling":"manuell/første last"},silent?"Polling: laster varer":"Laster varer");if(!silent)setStatus(shoppingCachePreviewActive?"Viser sist lagrede handleliste. Oppdaterer...":"Laster handlelisten...",shoppingCachePreviewActive?"success":undefined);try{const data=await fetchJson(`${API_BASE}/shopping/items`);saveShoppingItemsCache(data);setShoppingOwners(data.ownerOptions);ownerContacts=Array.isArray(data.ownerContacts)?data.ownerContacts:[];currentUserName=(data.currentUser && data.currentUser.name)||(data.currentUser && data.currentUser.email)||"";showAdminVersionInfoIfAllowed(data.currentUser);items=Array.isArray(data.items)?data.items:[];items.forEach(item=>{item.shoppingArea=normalizeShoppingArea(item.shoppingArea,item.type);});standardTypeOrder=Array.isArray(data.typeOrder)?data.typeOrder.map(normalizeTypeOrderEntry).filter(Boolean):[];typeOrder=standardTypeOrder.slice();typeOptions=Array.isArray(data.typeOptions)?data.typeOptions:uniqueShoppingTypesForForm(DEFAULT_TYPES.concat(items.map(item=>item.type)).concat(typeOrder));setShoppingAreaOrder(Array.isArray(data.shoppingAreas)?data.shoppingAreas:SHOPPING_AREA_ORDER);boughtIds=loadRememberedBoughtIds();syncSelectedShoppingAreaFromActive();const shoppingAreaWasReset=validateSelectedShoppingArea();reconcileBoughtIdsWithItems();updateShoppingInProgressState();await refreshShoppingNotificationState(true);registerLoadedItemsForTimestampsAndAlerts(items);flushDeferredNewItemPopupIfAllowed();const activeStoreLock=readShoppingStoreLock();
 if(activeStoreLock){
@@ -3927,7 +3936,15 @@ const SHOPPING_FINISH_WORKFLOW_STORAGE_KEY="kvimarka92ShoppingFinishWorkflowV1";
 function readPendingShoppingFinishWorkflow(){
   try{
     const value=JSON.parse(localStorage.getItem(SHOPPING_FINISH_WORKFLOW_STORAGE_KEY)||"null");
-    return value&&typeof value==="object"?value:null;
+    if(!value||typeof value!=="object")return null;
+    // V0058: Lokal overvåking har maks levetid 24 timer. Dette verken
+    // stanser en serverjobb eller endrer historikk i Baserow.
+    const started=Date.parse(String(value.startedAt||value.boughtAt||""));
+    if(Number.isFinite(started)&&Date.now()-started>=24*60*60*1000){
+      localStorage.removeItem(SHOPPING_FINISH_WORKFLOW_STORAGE_KEY);
+      return null;
+    }
+    return value;
   }catch(error){return null;}
 }
 
@@ -4057,6 +4074,8 @@ async function pollShoppingFinishWorkflow(instanceId,options={}){
   const work=(async()=>{
     try{
       const result=await fetchJson(`${API_BASE}/shopping/finish-workflow/status?id=${encodeURIComponent(instanceId)}`);
+      // V0058: Brukeren kan ha trykket Nullstill mens forespørselen pågikk.
+      if(String((readPendingShoppingFinishWorkflow()||{}).instanceId||"")!==String(instanceId))return null;
       const statusName=workflowStatusName(result);
       if(!statusName)throw new Error("Statusendepunktet returnerte ingen gjenkjennelig jobbstatus for jobb-ID "+instanceId+".");
       const status=result&&result.status||{};
@@ -4102,6 +4121,7 @@ async function pollShoppingFinishWorkflow(instanceId,options={}){
       scheduleShoppingFinishWorkflowPoll(instanceId,quiet,2500);
       return result;
     }catch(error){
+      if(String((readPendingShoppingFinishWorkflow()||{}).instanceId||"")!==String(instanceId))return null;
       // Ikke kall dette «utlogget» ved Load failed: HTTP-status er ukjent.
       // Forventede tilkoblingsfeil vises diskret, uten ny feil i hovedstatusfeltet.
       shoppingFinishPollFailures+=1;
@@ -4172,18 +4192,12 @@ async function finishShopping(){
   if(!SHOPPING_FINISH_WORKFLOW_ENABLED){
     return finishShoppingLegacy();
   }
+  // V0058: En tidligere avslutningsjobb skal ikke hindre neste handel.
+  // Ny avslutning får egen jobb-ID. Tidligere jobb kan fortsatt kjøre på serveren.
   const alreadyPending=readPendingShoppingFinishWorkflow();
-  if(alreadyPending && alreadyPending.instanceId && !["errored","terminated"].includes(String(alreadyPending.status||""))){
-    updateShoppingFinishMonitor("En tidligere handelsavslutning må bekreftes før en ny kan startes.",true);
-    retryPendingShoppingFinishWorkflow();
-    return;
-  }
-
-  if(!boughtIds.size){
-    const pending=readPendingShoppingFinishWorkflow();
-    if(pending&&pending.status==="errored"&&Array.isArray(pending.allBoughtIds)&&pending.allBoughtIds.length){
-      boughtIds=new Set(pending.allBoughtIds.map(Number).filter(Number.isInteger));
-    }
+  if(alreadyPending && alreadyPending.instanceId){
+    // Dersom ny handel avsluttes, erstattes kun lokal statusovervåking.
+    // Ingen automatisk duplisering av tidligere jobb på API-et.
   }
 
   if(!boughtIds.size){
@@ -4548,7 +4562,7 @@ loadItems().then(()=>maybeResumeShoppingFinishWorkflow()).catch(error=>{ if(!sho
   },1000);
 })();
 </script>
-<div>V0057</div><script src="handleliste-item-dialog.js?v=6"></script>
+<div>V0058</div><script src="handleliste-item-dialog.js?v=6"></script>
 <script>
 HandlelisteItemDialog.configure({
   apiBase: API_BASE,
