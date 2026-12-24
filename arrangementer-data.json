@@ -1,7 +1,7 @@
 {
   "schemaVersion": 7,
   "engineVersion": "v491-31-day-event-history-2026-10-26",
-  "generatedAt": "2026-12-24T17:20:20.202Z",
+  "generatedAt": "2026-12-24T22:59:36.656Z",
   "areas": [
     {
       "key": "default",
@@ -29,18 +29,26 @@
       "eventsTable": 1146207
     }
   ],
-  "eventCount": 4783,
+  "eventCount": 4766,
   "importSummary": {
     "ok": false,
-    "startedAt": "2026-12-24T17:15:36.325Z",
-    "finishedAt": "2026-12-24T17:19:32.335Z",
-    "created": 1,
-    "updated": 3825,
-    "errors": 3,
-    "rawErrors": 3,
+    "startedAt": "2026-12-24T22:53:05.692Z",
+    "finishedAt": "2026-12-24T22:57:46.994Z",
+    "created": 0,
+    "updated": 3755,
+    "errors": 5,
+    "rawErrors": 5,
     "sourceCount": 36,
-    "successfulSources": 33,
+    "successfulSources": 31,
     "failedSources": [
+      {
+        "area": "default",
+        "sourceId": "SRC-0006",
+        "name": "Varhaug Misjonshus",
+        "error": "Varhaug-parser fant ingen arrangementer",
+        "consecutiveFailures": 1,
+        "threshold": 1
+      },
       {
         "area": "default",
         "sourceId": "SRC-0021",
@@ -58,6 +66,14 @@
         "threshold": 1
       },
       {
+        "area": "time",
+        "sourceId": "SRC-0028",
+        "name": "Lye Forsamlingshus",
+        "error": "Lye-parser fant ingen arrangementer i listevisningen (4 side(r) lest)",
+        "consecutiveFailures": 1,
+        "threshold": 1
+      },
+      {
         "area": "sandnes",
         "sourceId": "SRC-0014",
         "name": "Misjonssalen Sandnes",
@@ -70,6 +86,12 @@
     "rawFailedSources": [
       {
         "area": "default",
+        "sourceId": "SRC-0006",
+        "name": "Varhaug Misjonshus",
+        "error": "Varhaug-parser fant ingen arrangementer"
+      },
+      {
+        "area": "default",
         "sourceId": "SRC-0021",
         "name": "Vigrestad Misjonshus Småsal",
         "error": "Vigrestad-underkilde SRC-0021 ga ingen arrangementer i importvinduet"
@@ -79,6 +101,12 @@
         "sourceId": "SRC-0008",
         "name": "Bryne Frikyrkje",
         "error": "Kildevern: Bryne Frikyrkje ga bare 3 arrangementer mot 142 aktive fra før. Eksisterende data beholdes."
+      },
+      {
+        "area": "time",
+        "sourceId": "SRC-0028",
+        "name": "Lye Forsamlingshus",
+        "error": "Lye-parser fant ingen arrangementer i listevisningen (4 side(r) lest)"
       },
       {
         "area": "sandnes",
@@ -158,11 +186,11 @@
         "sourceId": "SRC-0006",
         "name": "Varhaug Misjonshus",
         "created": 0,
-        "updated": 5,
+        "updated": 0,
         "skipped": 0,
-        "error": null,
-        "consecutiveFailures": 0,
-        "alarm": false,
+        "error": "Varhaug-parser fant ingen arrangementer",
+        "consecutiveFailures": 1,
+        "alarm": true,
         "deferredAlarm": false,
         "createdEvents": []
       },
@@ -405,11 +433,11 @@
         "sourceId": "SRC-0028",
         "name": "Lye Forsamlingshus",
         "created": 0,
-        "updated": 64,
+        "updated": 0,
         "skipped": 0,
-        "error": null,
-        "consecutiveFailures": 0,
-        "alarm": false,
+        "error": "Lye-parser fant ingen arrangementer i listevisningen (4 side(r) lest)",
+        "consecutiveFailures": 1,
+        "alarm": true,
         "deferredAlarm": false,
         "createdEvents": []
       },
@@ -470,7 +498,7 @@
         "sourceId": "SRC-0015",
         "name": "Kleppe Bedehus",
         "created": 0,
-        "updated": 569,
+        "updated": 567,
         "skipped": 0,
         "error": null,
         "consecutiveFailures": 0,
@@ -495,27 +523,14 @@
         "area": "sandnes",
         "sourceId": "SRC-0009",
         "name": "Fredheim Arena",
-        "created": 1,
-        "updated": 269,
+        "created": 0,
+        "updated": 270,
         "skipped": 1,
         "error": null,
         "consecutiveFailures": 0,
         "alarm": false,
         "deferredAlarm": false,
-        "createdEvents": [
-          {
-            "rowId": 21904,
-            "eventId": "EVT-26258C079288",
-            "title": "Tidebønn og lunsj",
-            "startTime": "2028-01-28T10:15:00Z",
-            "endTime": "2028-01-28T11:00:00Z",
-            "organizer": "Fredheim Arena",
-            "location": "Fredheim Arena",
-            "source": "Fredheim Arena",
-            "sourceEventId": "09cm41iuif5ihik92cse7fjvpb@google.com::2028-01-28T11:15:00+01:00",
-            "active": true
-          }
-        ]
+        "createdEvents": []
       },
       {
         "area": "sandnes",
@@ -577,9 +592,9 @@
         "eventsTable": 1137493,
         "sourcesTable": 1137506,
         "created": 0,
-        "updated": 1445,
-        "errors": 1,
-        "rawErrors": 1,
+        "updated": 1440,
+        "errors": 2,
+        "rawErrors": 2,
         "sourceCount": 21,
         "supplementalSources": [
           {
@@ -624,9 +639,9 @@
         "eventsTable": 1193653,
         "sourcesTable": 1193657,
         "created": 0,
-        "updated": 314,
-        "errors": 1,
-        "rawErrors": 1,
+        "updated": 250,
+        "errors": 2,
+        "rawErrors": 2,
         "sourceCount": 7,
         "supplementalSources": [
           {
@@ -1366,275 +1381,7 @@
               "name": "Lye Forsamlingshus",
               "rawDefaultSettlement": [],
               "extractedDefaultSettlementIds": [],
-              "sampleEvents": [
-                {
-                  "title": "AVLYST! Me syng jula inn",
-                  "location": "Lye forsamlingshus",
-                  "settlementHint": "Lye",
-                  "municipalityHint": "Time",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    10
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 10,
-                      "name": "Lye",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    15
-                  ],
-                  "organizationIds": []
-                },
-                {
-                  "title": "Julegudsteneste INN-kyrkja",
-                  "location": "",
-                  "settlementHint": "Lye",
-                  "municipalityHint": "Time",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    10
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 10,
-                      "name": "Lye",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    1
-                  ],
-                  "organizationIds": [
-                    "ORG-0008",
-                    "ORG-0004",
-                    "ORG-0007"
-                  ]
-                },
-                {
-                  "title": "Rigging nyttårsfest Varden",
-                  "location": "Lye forsamlingshus",
-                  "settlementHint": "Lye",
-                  "municipalityHint": "Time",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    10
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 10,
-                      "name": "Lye",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    13,
-                    6
-                  ],
-                  "organizationIds": []
-                },
-                {
-                  "title": "Nyttårsfest Varden",
-                  "location": "Lye forsamlingshus",
-                  "settlementHint": "Lye",
-                  "municipalityHint": "Time",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    10
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 10,
-                      "name": "Lye",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    13,
-                    6
-                  ],
-                  "organizationIds": []
-                },
-                {
-                  "title": "Dugnaden",
-                  "location": "",
-                  "settlementHint": "Lye",
-                  "municipalityHint": "Time",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    10
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 10,
-                      "name": "Lye",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    14
-                  ],
-                  "organizationIds": []
-                },
-                {
-                  "title": "Konfirmantsamling",
-                  "location": "Lye forsamlingshus",
-                  "settlementHint": "Lye",
-                  "municipalityHint": "Time",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    10
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 10,
-                      "name": "Lye",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    15
-                  ],
-                  "organizationIds": [
-                    "ORG-0001"
-                  ]
-                },
-                {
-                  "title": "Varden Lovsangsband Øving",
-                  "location": "Hovedsal",
-                  "settlementHint": "Lye",
-                  "municipalityHint": "Time",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    10
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 10,
-                      "name": "Lye",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    8,
-                    6
-                  ],
-                  "organizationIds": []
-                },
-                {
-                  "title": "Bønn og lovsang, INN-kyrkja",
-                  "location": "",
-                  "settlementHint": "Lye",
-                  "municipalityHint": "Time",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    10
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 10,
-                      "name": "Lye",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    3,
-                    8
-                  ],
-                  "organizationIds": []
-                },
-                {
-                  "title": "Varden",
-                  "location": "Lye forsamlingshus",
-                  "settlementHint": "Lye",
-                  "municipalityHint": "Time",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    10
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 10,
-                      "name": "Lye",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    6
-                  ],
-                  "organizationIds": []
-                },
-                {
-                  "title": "Gudsteneste INN-kyrkja",
-                  "location": "",
-                  "settlementHint": "Lye",
-                  "municipalityHint": "Time",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    10
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 10,
-                      "name": "Lye",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    1
-                  ],
-                  "organizationIds": [
-                    "ORG-0008",
-                    "ORG-0004",
-                    "ORG-0007"
-                  ]
-                },
-                {
-                  "title": "Strikkekafe",
-                  "location": "Hovedsal",
-                  "settlementHint": "Lye",
-                  "municipalityHint": "Time",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    10
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 10,
-                      "name": "Lye",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    13
-                  ],
-                  "organizationIds": []
-                },
-                {
-                  "title": "Bønn og lovsang, INN-kyrkja",
-                  "location": "",
-                  "settlementHint": "Lye",
-                  "municipalityHint": "Time",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    10
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 10,
-                      "name": "Lye",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    3,
-                    8
-                  ],
-                  "organizationIds": []
-                }
-              ]
+              "sampleEvents": []
             },
             {
               "sourceId": "SRC-0029",
@@ -1920,7 +1667,7 @@
         "eventsTable": 1193659,
         "sourcesTable": 1193663,
         "created": 0,
-        "updated": 594,
+        "updated": 592,
         "errors": 0,
         "rawErrors": 0,
         "sourceCount": 3,
@@ -2279,52 +2026,6 @@
               "extractedDefaultSettlementIds": [],
               "sampleEvents": [
                 {
-                  "title": "Torsdagsmøte (lille sal)",
-                  "location": "",
-                  "settlementHint": "Kleppe",
-                  "municipalityHint": "Klepp",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    20
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 20,
-                      "name": "Kleppe",
-                      "municipality": "klepp"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    22
-                  ],
-                  "organizationIds": [
-                    "ORG-0004"
-                  ]
-                },
-                {
-                  "title": "Julekonsert Hege (hovedsal)",
-                  "location": "",
-                  "settlementHint": "Kleppe",
-                  "municipalityHint": "Klepp",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    20
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 20,
-                      "name": "Kleppe",
-                      "municipality": "klepp"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    8
-                  ],
-                  "organizationIds": [
-                    "ORG-0004"
-                  ]
-                },
-                {
                   "title": "Privat utleid kjøkken",
                   "location": "",
                   "settlementHint": "Kleppe",
@@ -2554,6 +2255,52 @@
                   "organizationIds": [
                     "ORG-0004"
                   ]
+                },
+                {
+                  "title": "Barnehage (gymsal)",
+                  "location": "",
+                  "settlementHint": "Kleppe",
+                  "municipalityHint": "Klepp",
+                  "meetingTypeHint": "",
+                  "resolvedSettlementIds": [
+                    20
+                  ],
+                  "resolvedSettlements": [
+                    {
+                      "rowId": 20,
+                      "name": "Kleppe",
+                      "municipality": "klepp"
+                    }
+                  ],
+                  "classifiedMeetingTypeIds": [
+                    15
+                  ],
+                  "organizationIds": [
+                    "ORG-0004"
+                  ]
+                },
+                {
+                  "title": "Barnehage (gymsal)",
+                  "location": "",
+                  "settlementHint": "Kleppe",
+                  "municipalityHint": "Klepp",
+                  "meetingTypeHint": "",
+                  "resolvedSettlementIds": [
+                    20
+                  ],
+                  "resolvedSettlements": [
+                    {
+                      "rowId": 20,
+                      "name": "Kleppe",
+                      "municipality": "klepp"
+                    }
+                  ],
+                  "classifiedMeetingTypeIds": [
+                    15
+                  ],
+                  "organizationIds": [
+                    "ORG-0004"
+                  ]
                 }
               ]
             }
@@ -2565,8 +2312,8 @@
         "name": "Sandnes",
         "eventsTable": 1144908,
         "sourcesTable": 1144922,
-        "created": 1,
-        "updated": 1359,
+        "created": 0,
+        "updated": 1360,
         "errors": 1,
         "rawErrors": 1,
         "sourceCount": 4,
@@ -2588,45 +2335,11 @@
           },
           "linkWriteVerification": {
             "checked": 24,
-            "settlementMatches": 1,
-            "settlementMismatches": 23,
-            "meetingTypeMatches": 1,
-            "meetingTypeMismatches": 23,
+            "settlementMatches": 0,
+            "settlementMismatches": 24,
+            "meetingTypeMatches": 0,
+            "meetingTypeMismatches": 24,
             "samples": [
-              {
-                "rowId": 21904,
-                "title": "Tidebønn og lunsj",
-                "requestedSettlementIds": [
-                  21
-                ],
-                "actualSettlementIds": [
-                  21
-                ],
-                "requestedMeetingTypeIds": [
-                  15
-                ],
-                "actualMeetingTypeIds": [
-                  15
-                ],
-                "rawSettlementReturned": [
-                  {
-                    "id": 21,
-                    "value": "SET-0020",
-                    "order": "20.00000000000000000000"
-                  }
-                ],
-                "rawMeetingTypeReturned": [
-                  {
-                    "id": 15,
-                    "value": "MT-0015",
-                    "order": "15.00000000000000000000"
-                  }
-                ],
-                "returnedKeys": [
-                  "field_10252555",
-                  "field_10252776"
-                ]
-              },
               {
                 "rowId": 3765,
                 "title": "Barnekirka",
@@ -3316,6 +3029,36 @@
                   "field_10252555",
                   "field_10252776"
                 ]
+              },
+              {
+                "rowId": 3809,
+                "title": "Unge voksne",
+                "requestedSettlementIds": [],
+                "actualSettlementIds": [
+                  21
+                ],
+                "requestedMeetingTypeIds": [],
+                "actualMeetingTypeIds": [
+                  15
+                ],
+                "rawSettlementReturned": [
+                  {
+                    "id": 21,
+                    "value": "SET-0020",
+                    "order": "20.00000000000000000000"
+                  }
+                ],
+                "rawMeetingTypeReturned": [
+                  {
+                    "id": 15,
+                    "value": "MT-0015",
+                    "order": "15.00000000000000000000"
+                  }
+                ],
+                "returnedKeys": [
+                  "field_10252555",
+                  "field_10252776"
+                ]
               }
             ]
           },
@@ -3468,7 +3211,7 @@
                   ]
                 },
                 {
-                  "title": "Åpen Gymsal",
+                  "title": "SuperLørdag",
                   "location": "",
                   "settlementHint": "",
                   "municipalityHint": "",
@@ -3484,37 +3227,15 @@
                     }
                   ],
                   "classifiedMeetingTypeIds": [
-                    13
+                    7,
+                    8
                   ],
                   "organizationIds": [
                     "ORG-0008"
                   ]
                 },
                 {
-                  "title": "Aktiv Søndag gudstjeneste kl.11.00-12.00",
-                  "location": "",
-                  "settlementHint": "",
-                  "municipalityHint": "",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    21
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 21,
-                      "name": "Soma",
-                      "municipality": "sandnes"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    1
-                  ],
-                  "organizationIds": [
-                    "ORG-0008"
-                  ]
-                },
-                {
-                  "title": "TRE18 Nyttårsfeiring",
+                  "title": "TRE18",
                   "location": "Fredheim Arena, Årsvollveien 21, 4312 Sandnes, Norge",
                   "settlementHint": "",
                   "municipalityHint": "",
@@ -3537,8 +3258,8 @@
                   ]
                 },
                 {
-                  "title": "Unge voksne",
-                  "location": "",
+                  "title": "TRE18",
+                  "location": "Fredheim Arena, Årsvollveien 21, 4312 Sandnes, Norge",
                   "settlementHint": "",
                   "municipalityHint": "",
                   "meetingTypeHint": "",
@@ -3554,6 +3275,29 @@
                   ],
                   "classifiedMeetingTypeIds": [
                     15
+                  ],
+                  "organizationIds": [
+                    "ORG-0008"
+                  ]
+                },
+                {
+                  "title": "Åpen Gymsal",
+                  "location": "",
+                  "settlementHint": "",
+                  "municipalityHint": "",
+                  "meetingTypeHint": "",
+                  "resolvedSettlementIds": [
+                    21
+                  ],
+                  "resolvedSettlements": [
+                    {
+                      "rowId": 21,
+                      "name": "Soma",
+                      "municipality": "sandnes"
+                    }
+                  ],
+                  "classifiedMeetingTypeIds": [
+                    13
                   ],
                   "organizationIds": [
                     "ORG-0008"
@@ -5027,59 +4771,59 @@
     "cleanupFinishedEvents": {
       "preImport": {
         "phase": "pre-import",
-        "deleted": 13,
+        "deleted": 18,
         "areas": [
           {
             "area": "default",
             "areaName": "Felles",
-            "scanned": 1881,
+            "scanned": 1880,
             "todayOslo": "2026-12-24",
             "historyRetentionDays": 31,
             "historyCutoffOslo": "2026-11-23",
-            "completedByEndTime": 1,
+            "completedByEndTime": 4,
             "completedByStartDate": 0,
             "invalidDateRows": 0,
-            "candidates": 1,
-            "deleted": 1
+            "candidates": 4,
+            "deleted": 4
           },
           {
             "area": "time",
             "areaName": "Time",
-            "scanned": 581,
+            "scanned": 580,
             "todayOslo": "2026-12-24",
             "historyRetentionDays": 31,
             "historyCutoffOslo": "2026-11-23",
-            "completedByEndTime": 1,
+            "completedByEndTime": 3,
             "completedByStartDate": 0,
             "invalidDateRows": 0,
-            "candidates": 1,
-            "deleted": 1
+            "candidates": 3,
+            "deleted": 3
           },
           {
             "area": "klepp",
             "areaName": "Klepp",
-            "scanned": 770,
+            "scanned": 769,
             "todayOslo": "2026-12-24",
             "historyRetentionDays": 31,
             "historyCutoffOslo": "2026-11-23",
-            "completedByEndTime": 1,
+            "completedByEndTime": 3,
             "completedByStartDate": 0,
             "invalidDateRows": 0,
-            "candidates": 1,
-            "deleted": 1
+            "candidates": 3,
+            "deleted": 3
           },
           {
             "area": "sandnes",
             "areaName": "Sandnes",
-            "scanned": 2356,
+            "scanned": 2347,
             "todayOslo": "2026-12-24",
             "historyRetentionDays": 31,
             "historyCutoffOslo": "2026-11-23",
-            "completedByEndTime": 10,
+            "completedByEndTime": 8,
             "completedByStartDate": 0,
             "invalidDateRows": 0,
-            "candidates": 10,
-            "deleted": 10
+            "candidates": 8,
+            "deleted": 8
           },
           {
             "area": "stavanger",
@@ -5103,7 +4847,7 @@
           {
             "area": "default",
             "areaName": "Felles",
-            "scanned": 1880,
+            "scanned": 1876,
             "todayOslo": "2026-12-24",
             "historyRetentionDays": 31,
             "historyCutoffOslo": "2026-11-23",
@@ -5116,7 +4860,7 @@
           {
             "area": "time",
             "areaName": "Time",
-            "scanned": 580,
+            "scanned": 577,
             "todayOslo": "2026-12-24",
             "historyRetentionDays": 31,
             "historyCutoffOslo": "2026-11-23",
@@ -5129,7 +4873,7 @@
           {
             "area": "klepp",
             "areaName": "Klepp",
-            "scanned": 769,
+            "scanned": 766,
             "todayOslo": "2026-12-24",
             "historyRetentionDays": 31,
             "historyCutoffOslo": "2026-11-23",
@@ -5142,7 +4886,7 @@
           {
             "area": "sandnes",
             "areaName": "Sandnes",
-            "scanned": 2347,
+            "scanned": 2339,
             "todayOslo": "2026-12-24",
             "historyRetentionDays": 31,
             "historyCutoffOslo": "2026-11-23",
@@ -5644,379 +5388,6 @@
       "description": "Latest event details: https://imikirken.eventcalendarapp.com/u/20203/468024 --- LETER DU ETTER NOE MER? PRØV ALPHA Har du noen gang lurt på hvorfor vi egentlig er her, om Gud finnes – eller om det finnes en større mening med livet? Alpha er et gratis kurs der vi utforsker kristen tro sammen. Her kan du stille spørsmål og oppdage troen i ditt eget tempo, sammen med andre. En uformell setting med ekte samtaler, god mat og nye folk. Kom akkurat som du er: med tro eller med tvil.",
       "sourceUrl": "https://api.eventcalendarapp.com/ics/5583/e4776c64-6c86-49b3-809d-26187346ac52",
       "source": "IMI-kirken",
-      "active": true
-    },
-    {
-      "id": "EVT-9E492FD21654",
-      "title": "Dugnad i Frikyrkja",
-      "startTime": "2026-11-23T16:00:00Z",
-      "endTime": "2026-11-23T19:00:00Z",
-      "meetingTypes": [
-        "Dugnad"
-      ],
-      "organizationIds": [
-        "ORG-0002"
-      ],
-      "organizations": [
-        "Frikirken"
-      ],
-      "organizer": "Klepp Frikyrkje",
-      "location": "Klepp Frikyrkje, Kleppe",
-      "settlement": "Kleppe",
-      "municipality": "Klepp",
-      "description": "",
-      "sourceUrl": "https://klepp.frikyrkja.no/kalender/kalender-detalj/calendar_event/8503189",
-      "source": "Klepp Frikyrkje",
-      "active": true
-    },
-    {
-      "id": "EVT-14055C41F4F6",
-      "title": "Familiekor (hovedsal og Foaje)",
-      "startTime": "2026-11-23T16:00:00Z",
-      "endTime": "2026-11-23T18:00:00Z",
-      "meetingTypes": [
-        "Familie",
-        "Sang / musikk"
-      ],
-      "organizationIds": [
-        "ORG-0004"
-      ],
-      "organizations": [
-        "Misjonssambandet"
-      ],
-      "organizer": "Kleppe Bedehus",
-      "location": "Kleppe Bedehus",
-      "settlement": "Kleppe",
-      "municipality": "Klepp",
-      "description": "",
-      "sourceUrl": "https://www.google.com/calendar/event?eid=MzltaXIwdmIwcTcydHQwc2UyMmVvc2ZsOWpfMjAyNjExMjNUMTYwMDAwWiBiOGlvM2Q4Z3FiaGFkcGN1dmVvdmhkcTFmY0Bn&ctz=Europe/Oslo",
-      "source": "Kleppe Bedehus",
-      "active": true
-    },
-    {
-      "id": "EVT-7B2B80C94D91",
-      "title": "Brusand, Barnelag",
-      "startTime": "2026-11-23T17:00:00Z",
-      "endTime": "2026-11-23T18:30:00Z",
-      "meetingTypes": [
-        "Barn"
-      ],
-      "organizationIds": [],
-      "organizations": [],
-      "organizer": "OBS Bedehus",
-      "location": "Brusand Bedehus",
-      "settlement": "Brusand",
-      "municipality": "Hå",
-      "description": "Barnelag. Andakt: Anne Birgitte Auestad",
-      "sourceUrl": "https://calendar.google.com/calendar/ical/brusand%40obsbedehus.no/public/basic.ics",
-      "source": "OBS Bedehus",
-      "active": true
-    },
-    {
-      "id": "EVT-6D890406C89B",
-      "title": "Krøllesamling",
-      "startTime": "2026-11-23T17:00:00Z",
-      "endTime": "2026-11-23T18:00:00Z",
-      "meetingTypes": [
-        "Annet"
-      ],
-      "organizationIds": [
-        "ORG-0001"
-      ],
-      "organizations": [
-        "Den norske kirke"
-      ],
-      "organizer": "Gand sokn",
-      "location": "Gand kirke, Juvelveien 4, 4318 Sandnes",
-      "settlement": "Sandved",
-      "municipality": "Sandnes",
-      "description": "Samling for 2-åringer i Gand kirke. Sang, lek og bibelfortelling. Info og påmelding på gand.no",
-      "sourceUrl": "https://skjerikirken.no/arrangement/krollesamling-4da5e7c98fcd",
-      "source": "Den norske kirke – Sandnes",
-      "active": true
-    },
-    {
-      "id": "EVT-612154AFE67B",
-      "title": "Språkkafè",
-      "startTime": "2026-11-23T17:00:00Z",
-      "endTime": "2026-11-23T18:15:00Z",
-      "meetingTypes": [
-        "Annet"
-      ],
-      "organizationIds": [
-        "ORG-0001"
-      ],
-      "organizations": [
-        "Den norske kirke"
-      ],
-      "organizer": "Forsand sokn",
-      "location": "Forsand kyrkje, Kyrkjevegen 49, 4110 Forsand",
-      "settlement": "Forsand",
-      "municipality": "Sandnes",
-      "description": "Annenhver mandag i partalsuker kl. 18 – 19:15 Her håper vi å skape gode samtaler, og ha et godt samlingssted med god tone og godt humør:) Dette er både for de som har norsk som morsmål og de som øver seg i norsk. VELKOMMEN!",
-      "sourceUrl": "https://skjerikirken.no/arrangement/sprakkaf-c21c24df51e8",
-      "source": "Den norske kirke – Sandnes",
-      "active": true
-    },
-    {
-      "id": "EVT-584043C59EF1",
-      "title": "Valgkomite",
-      "startTime": "2026-11-23T17:00:00Z",
-      "endTime": "2026-11-23T20:00:00Z",
-      "meetingTypes": [
-        "Møte"
-      ],
-      "organizationIds": [],
-      "organizations": [],
-      "organizer": "Misjonssalen Sandnes",
-      "location": "Misjonssalen Sandnes, Jærveien 107, Sandnes",
-      "settlement": "Sandnes sentrum",
-      "municipality": "Sandnes",
-      "description": "",
-      "sourceUrl": "https://www.misjonssalen.no/kalender",
-      "source": "Misjonssalen Sandnes",
-      "active": true
-    },
-    {
-      "id": "EVT-28CCFFB15BDA",
-      "title": "B- tweens",
-      "startTime": "2026-11-23T18:00:00Z",
-      "endTime": null,
-      "meetingTypes": [
-        "Sosialt"
-      ],
-      "organizationIds": [
-        "ORG-0001"
-      ],
-      "organizations": [
-        "Den norske kirke"
-      ],
-      "organizer": "Varhaug sokn",
-      "location": "Festsalen",
-      "settlement": "Varhaug",
-      "municipality": "Hå",
-      "description": "",
-      "sourceUrl": "https://haa.kyrkja.no/Kalenderdetaljer?Publish=All&Att=Nei&EventId=91c55306-3e94-4e20-9a88-072b669052b9&OccurenceId=91c55306-3e94-4e20-9a88-072b669052b9",
-      "source": "Den norske kirke – Hå",
-      "active": true
-    },
-    {
-      "id": "EVT-4FD20F80398B",
-      "title": "Bønnemøte (i matsalen)",
-      "startTime": "2026-11-23T18:00:00Z",
-      "endTime": "2026-11-23T20:00:00Z",
-      "meetingTypes": [
-        "Bønn"
-      ],
-      "organizationIds": [
-        "ORG-0002"
-      ],
-      "organizations": [
-        "Frikirken"
-      ],
-      "organizer": "Bryne Frikyrkje",
-      "location": "Bryne Frikyrkje",
-      "settlement": "Bryne",
-      "municipality": "Time",
-      "description": "",
-      "sourceUrl": "https://brynefrikyrkje.no/kalender/kalender-detali/calendar_event/8618097",
-      "source": "Bryne Frikyrkje",
-      "active": true
-    },
-    {
-      "id": "EVT-0C0B93DDFDD2",
-      "title": "Bønn og lovsang, INN-kyrkja",
-      "startTime": "2026-11-23T18:00:00Z",
-      "endTime": "2026-11-23T19:00:00Z",
-      "meetingTypes": [
-        "Bønn",
-        "Sang / musikk"
-      ],
-      "organizationIds": [],
-      "organizations": [],
-      "organizer": "Lye Forsamlingshus",
-      "location": "Lye Forsamlingshus",
-      "settlement": "Lye",
-      "municipality": "Time",
-      "description": "",
-      "sourceUrl": "https://www.lyeforsamlingshus.no/event/bonn-og-lovsang-2/",
-      "source": "Lye Forsamlingshus",
-      "active": true
-    },
-    {
-      "id": "EVT-C92EFB52C835",
-      "title": "Konfirmanter (mye av huset)",
-      "startTime": "2026-11-23T18:00:00Z",
-      "endTime": "2026-11-23T20:00:00Z",
-      "meetingTypes": [
-        "Annet"
-      ],
-      "organizationIds": [
-        "ORG-0004"
-      ],
-      "organizations": [
-        "Misjonssambandet"
-      ],
-      "organizer": "Kleppe Bedehus",
-      "location": "Kleppe Bedehus",
-      "settlement": "Kleppe",
-      "municipality": "Klepp",
-      "description": "",
-      "sourceUrl": "https://www.google.com/calendar/event?eid=MW0wNGoxdXM4OWZkMnRuNXJlbDIxY3FqY2dfMjAyNjExMjNUMTgwMDAwWiBiOGlvM2Q4Z3FiaGFkcGN1dmVvdmhkcTFmY0Bn&ctz=Europe/Oslo",
-      "source": "Kleppe Bedehus",
-      "active": true
-    },
-    {
-      "id": "EVT-EB8E337756CD",
-      "title": "Enkel kirke",
-      "startTime": "2026-11-23T18:00:00Z",
-      "endTime": "2026-11-23T19:00:00Z",
-      "meetingTypes": [
-        "Møte"
-      ],
-      "organizationIds": [
-        "ORG-0001"
-      ],
-      "organizations": [
-        "Den norske kirke"
-      ],
-      "organizer": "Riska sokn",
-      "location": "Riska kirke, Amboltveien 2, 4310 Hommersåk",
-      "settlement": "Riska",
-      "municipality": "Sandnes",
-      "description": "Vi møtes i et uformelt fellesskap der vi leser bl.a leser en bibeltekst og deler tanker om det vi har lest. Du kan lytte, bidra eller bare være til stede - alt er frivillig. Ta gjerne med egen bibel. Samlingen er åpen for alle. Velkommen",
-      "sourceUrl": "https://skjerikirken.no/arrangement/enkel-kirke-1461809a1ca0",
-      "source": "Den norske kirke – Sandnes",
-      "active": true
-    },
-    {
-      "id": "EVT-83B21882E18A",
-      "title": "Bønnemøte",
-      "startTime": "2026-11-23T18:30:00Z",
-      "endTime": "2026-11-23T19:30:00Z",
-      "meetingTypes": [
-        "Bønn"
-      ],
-      "organizationIds": [],
-      "organizations": [],
-      "organizer": "Fotland Bedehus",
-      "location": "Fossevegen 131, 4346 Bryne",
-      "settlement": "Fotland",
-      "municipality": "Time",
-      "description": "Bønnemøte på Fotland bedehus. Mer info: https://www.facebook.com/groups/fotland/",
-      "sourceUrl": "https://www.facebook.com/groups/fotland/",
-      "source": "Fotland Bedehus",
-      "active": true
-    },
-    {
-      "id": "EVT-22F6515B5AD0",
-      "title": "MPG",
-      "startTime": "2026-11-23T18:30:00Z",
-      "endTime": "2026-11-23T20:30:00Z",
-      "meetingTypes": [
-        "Møte"
-      ],
-      "organizationIds": [],
-      "organizations": [],
-      "organizer": "Misjonssalen Sandnes",
-      "location": "Misjonssalen Sandnes, Jærveien 107, Sandnes",
-      "settlement": "Sandnes sentrum",
-      "municipality": "Sandnes",
-      "description": "",
-      "sourceUrl": "https://www.misjonssalen.no/kalender",
-      "source": "Misjonssalen Sandnes",
-      "active": true
-    },
-    {
-      "id": "EVT-AA34E30459DA",
-      "title": "Gospelkoret Abraham øver",
-      "startTime": "2026-11-23T18:30:00Z",
-      "endTime": "2026-11-23T21:30:00Z",
-      "meetingTypes": [
-        "Sang / musikk"
-      ],
-      "organizationIds": [
-        "ORG-0001"
-      ],
-      "organizations": [
-        "Den norske kirke"
-      ],
-      "organizer": "Gand sokn",
-      "location": "Gand kirke, Juvelveien 4, 4318 Sandnes",
-      "settlement": "Sandved",
-      "municipality": "Sandnes",
-      "description": "Gospelkoret Abraham øver i Gand kirke mandager.",
-      "sourceUrl": "https://skjerikirken.no/arrangement/gospelkoret-abraham-over-6f08de181313",
-      "source": "Den norske kirke – Sandnes",
-      "active": true
-    },
-    {
-      "id": "EVT-9A25755FCA1A",
-      "title": "Bønnemøte",
-      "startTime": "2026-11-23T19:00:00Z",
-      "endTime": "2026-11-23T20:00:00Z",
-      "meetingTypes": [
-        "Bønn"
-      ],
-      "organizationIds": [
-        "ORG-0004"
-      ],
-      "organizations": [
-        "Misjonssambandet"
-      ],
-      "organizer": "Ogna Misjonsforsamling",
-      "location": "Ogna Bedehus, Salthelleren 3, 4364 Sirevåg, Norge",
-      "settlement": "Ogna",
-      "municipality": "Hå",
-      "description": "",
-      "sourceUrl": "https://calendar.google.com/calendar/ical/ognamisjonsforsamling%40gmail.com/public/basic.ics",
-      "source": "Ogna Misjonsforsamling",
-      "active": true
-    },
-    {
-      "id": "EVT-B3D3C59250FF",
-      "title": "Åpen kirke",
-      "startTime": "2026-11-23T19:00:00Z",
-      "endTime": "2026-11-23T20:00:00Z",
-      "meetingTypes": [
-        "Sosialt"
-      ],
-      "organizationIds": [
-        "ORG-0001"
-      ],
-      "organizations": [
-        "Den norske kirke"
-      ],
-      "organizer": "Sandnes sokn",
-      "location": "Sandnes kirke, Kirkegaten, 4307 Sandnes",
-      "settlement": "Sandnes sentrum",
-      "municipality": "Sandnes",
-      "description": "Åpen kirke - alle som ønsker en stille stund, er hjertelig velkomne Bønn i Sandnes kirke Enkel liturgi og stille bønn Fra kl 20 til 21",
-      "sourceUrl": "https://skjerikirken.no/arrangement/apen-kirke-8ebf5ff72b8d",
-      "source": "Den norske kirke – Sandnes",
-      "active": true
-    },
-    {
-      "id": "EVT-B3D3C59250FF",
-      "title": "Åpen kirke",
-      "startTime": "2026-11-23T20:00:00Z",
-      "endTime": "2026-11-23T21:00:00Z",
-      "meetingTypes": [
-        "Sosialt"
-      ],
-      "organizationIds": [
-        "ORG-0001"
-      ],
-      "organizations": [
-        "Den norske kirke"
-      ],
-      "organizer": "Sandnes sokn",
-      "location": "Sandnes kirke, Kirkegaten, 4307 Sandnes",
-      "settlement": "Sandnes sentrum",
-      "municipality": "Sandnes",
-      "description": "Åpen kirke - alle som ønsker en stille stund, er hjertelig velkomne Bønn i Sandnes kirke Enkel liturgi og stille bønn Fra kl 20 til 21",
-      "sourceUrl": "https://skjerikirken.no/arrangement/apen-kirke-8ebf5ff72b8d",
-      "source": "Den norske kirke – Sandnes",
       "active": true
     },
     {
@@ -114570,7 +113941,7 @@
     "storsamlingNaerboSpeaker": {
       "version": "V003",
       "source": "https://storsamling.no/",
-      "generatedAt": "2026-12-24T17:20:21.101Z",
+      "generatedAt": "2026-12-24T22:59:37.937Z",
       "fullDateEntries": 0,
       "monthDayEntries": 3,
       "targetEvents": 20,
