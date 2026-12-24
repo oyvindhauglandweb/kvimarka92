@@ -1,7 +1,7 @@
 {
   "schemaVersion": 7,
   "engineVersion": "v491-31-day-event-history-2026-10-26",
-  "generatedAt": "2026-12-23T19:04:21.115Z",
+  "generatedAt": "2026-12-24T00:26:47.442Z",
   "areas": [
     {
       "key": "default",
@@ -29,23 +29,31 @@
       "eventsTable": 1146207
     }
   ],
-  "eventCount": 4798,
+  "eventCount": 4797,
   "importSummary": {
     "ok": false,
-    "startedAt": "2026-12-23T18:59:02.631Z",
-    "finishedAt": "2026-12-23T19:03:21.792Z",
-    "created": 1,
-    "updated": 3977,
-    "errors": 2,
-    "rawErrors": 2,
+    "startedAt": "2026-12-24T00:20:30.655Z",
+    "finishedAt": "2026-12-24T00:25:10.756Z",
+    "created": 4,
+    "updated": 3834,
+    "errors": 3,
+    "rawErrors": 3,
     "sourceCount": 36,
-    "successfulSources": 34,
+    "successfulSources": 33,
     "failedSources": [
       {
         "area": "default",
         "sourceId": "SRC-0021",
         "name": "Vigrestad Misjonshus Småsal",
         "error": "Vigrestad-underkilde SRC-0021 ga ingen arrangementer i importvinduet",
+        "consecutiveFailures": 1,
+        "threshold": 1
+      },
+      {
+        "area": "time",
+        "sourceId": "SRC-0008",
+        "name": "Bryne Frikyrkje",
+        "error": "Kildevern: Bryne Frikyrkje ga bare 3 arrangementer mot 142 aktive fra før. Eksisterende data beholdes.",
         "consecutiveFailures": 1,
         "threshold": 1
       },
@@ -65,6 +73,12 @@
         "sourceId": "SRC-0021",
         "name": "Vigrestad Misjonshus Småsal",
         "error": "Vigrestad-underkilde SRC-0021 ga ingen arrangementer i importvinduet"
+      },
+      {
+        "area": "time",
+        "sourceId": "SRC-0008",
+        "name": "Bryne Frikyrkje",
+        "error": "Kildevern: Bryne Frikyrkje ga bare 3 arrangementer mot 142 aktive fra før. Eksisterende data beholdes."
       },
       {
         "area": "sandnes",
@@ -351,27 +365,14 @@
         "area": "time",
         "sourceId": "SRC-0008",
         "name": "Bryne Frikyrkje",
-        "created": 1,
-        "updated": 143,
+        "created": 0,
+        "updated": 0,
         "skipped": 0,
-        "error": null,
-        "consecutiveFailures": 0,
-        "alarm": false,
+        "error": "Kildevern: Bryne Frikyrkje ga bare 3 arrangementer mot 142 aktive fra før. Eksisterende data beholdes.",
+        "consecutiveFailures": 1,
+        "alarm": true,
         "deferredAlarm": false,
-        "createdEvents": [
-          {
-            "rowId": 9206,
-            "eventId": "EVT-BFB1B0F497B4",
-            "title": "Menighetsråd",
-            "startTime": "2027-02-04T19:00:00Z",
-            "endTime": "2027-02-04T19:00:00Z",
-            "organizer": "Bryne Frikyrkje",
-            "location": "Bryne Frikyrkje",
-            "source": "Bryne Frikyrkje",
-            "sourceEventId": "bryne-8808949",
-            "active": true
-          }
-        ]
+        "createdEvents": []
       },
       {
         "area": "time",
@@ -468,14 +469,63 @@
         "area": "klepp",
         "sourceId": "SRC-0015",
         "name": "Kleppe Bedehus",
-        "created": 0,
+        "created": 4,
         "updated": 568,
         "skipped": 0,
         "error": null,
         "consecutiveFailures": 0,
         "alarm": false,
         "deferredAlarm": false,
-        "createdEvents": []
+        "createdEvents": [
+          {
+            "rowId": 6207,
+            "eventId": "EVT-29678A67C4D4",
+            "title": "Barnehage (gymsal)",
+            "startTime": "2027-12-23T08:30:00Z",
+            "endTime": "2027-12-23T09:30:00Z",
+            "organizer": "Kleppe Bedehus",
+            "location": "Kleppe Bedehus",
+            "source": "Kleppe Bedehus",
+            "sourceEventId": "kleppe-1829550600-barnehage (gymsal)",
+            "active": true
+          },
+          {
+            "rowId": 6208,
+            "eventId": "EVT-5F8AC408381E",
+            "title": "Barnehage (gymsal)",
+            "startTime": "2027-12-23T09:00:00Z",
+            "endTime": "2027-12-23T10:00:00Z",
+            "organizer": "Kleppe Bedehus",
+            "location": "Kleppe Bedehus",
+            "source": "Kleppe Bedehus",
+            "sourceEventId": "kleppe-1829552400-barnehage (gymsal)",
+            "active": true
+          },
+          {
+            "rowId": 6209,
+            "eventId": "EVT-762AF1B40966",
+            "title": "Fokus barnelek (gymsal)",
+            "startTime": "2027-12-23T15:00:00Z",
+            "endTime": "2027-12-23T17:00:00Z",
+            "organizer": "Kleppe Bedehus",
+            "location": "Kleppe Bedehus",
+            "source": "Kleppe Bedehus",
+            "sourceEventId": "kleppe-1829574000-fokus barnelek (gymsal)",
+            "active": true
+          },
+          {
+            "rowId": 6210,
+            "eventId": "EVT-39BDFA312F64",
+            "title": "Torsdagsmøte (lille sal)",
+            "startTime": "2027-12-23T18:30:00Z",
+            "endTime": "2027-12-23T20:00:00Z",
+            "organizer": "Kleppe Bedehus",
+            "location": "Kleppe Bedehus",
+            "source": "Kleppe Bedehus",
+            "sourceEventId": "kleppe-1829586600-torsdagsmøte (lille sal)",
+            "active": true
+          }
+        ]
       },
       {
         "area": "klepp",
@@ -609,10 +659,10 @@
         "name": "Time",
         "eventsTable": 1193653,
         "sourcesTable": 1193657,
-        "created": 1,
-        "updated": 457,
-        "errors": 0,
-        "rawErrors": 0,
+        "created": 0,
+        "updated": 314,
+        "errors": 1,
+        "rawErrors": 1,
         "sourceCount": 7,
         "supplementalSources": [
           {
@@ -772,218 +822,6 @@
                   ],
                   "classifiedMeetingTypeIds": [
                     1
-                  ],
-                  "organizationIds": [
-                    "ORG-0002"
-                  ]
-                },
-                {
-                  "title": "Nyttårsfest",
-                  "location": "Bryne Frikyrkje",
-                  "settlementHint": "",
-                  "municipalityHint": "",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    7
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 7,
-                      "name": "Bryne",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    13
-                  ],
-                  "organizationIds": [
-                    "ORG-0002"
-                  ]
-                },
-                {
-                  "title": "Midnattsgudstjeneste - Håvard Sandve",
-                  "location": "Bryne Frikyrkje",
-                  "settlementHint": "",
-                  "municipalityHint": "",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    7
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 7,
-                      "name": "Bryne",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    1
-                  ],
-                  "organizationIds": [
-                    "ORG-0002"
-                  ]
-                },
-                {
-                  "title": "Allesammen gudstjeneste - Marith Larsen",
-                  "location": "Bryne Frikyrkje",
-                  "settlementHint": "",
-                  "municipalityHint": "",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    7
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 7,
-                      "name": "Bryne",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    21,
-                    1,
-                    5,
-                    13
-                  ],
-                  "organizationIds": [
-                    "ORG-0002"
-                  ]
-                },
-                {
-                  "title": "Bønnemøte (i matsalen)",
-                  "location": "Bryne Frikyrkje",
-                  "settlementHint": "",
-                  "municipalityHint": "",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    7
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 7,
-                      "name": "Bryne",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    3
-                  ],
-                  "organizationIds": [
-                    "ORG-0002"
-                  ]
-                },
-                {
-                  "title": "FRIK",
-                  "location": "Bryne Frikyrkje",
-                  "settlementHint": "",
-                  "municipalityHint": "",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    7
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 7,
-                      "name": "Bryne",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    15
-                  ],
-                  "organizationIds": [
-                    "ORG-0002"
-                  ]
-                },
-                {
-                  "title": "Gudstjeneste - Livia Hodne",
-                  "location": "Bryne Frikyrkje",
-                  "settlementHint": "",
-                  "municipalityHint": "",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    7
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 7,
-                      "name": "Bryne",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    21,
-                    1,
-                    5
-                  ],
-                  "organizationIds": [
-                    "ORG-0002"
-                  ]
-                },
-                {
-                  "title": "Afterschool",
-                  "location": "Bryne Frikyrkje",
-                  "settlementHint": "",
-                  "municipalityHint": "",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    7
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 7,
-                      "name": "Bryne",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    6
-                  ],
-                  "organizationIds": [
-                    "ORG-0002"
-                  ]
-                },
-                {
-                  "title": "Vil du ta en prat med pastor?",
-                  "location": "Bryne Frikyrkje",
-                  "settlementHint": "",
-                  "municipalityHint": "",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    7
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 7,
-                      "name": "Bryne",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    15
-                  ],
-                  "organizationIds": [
-                    "ORG-0002"
-                  ]
-                },
-                {
-                  "title": "Styrketrening på Bryne",
-                  "location": "Bryne Frikyrkje",
-                  "settlementHint": "",
-                  "municipalityHint": "",
-                  "meetingTypeHint": "",
-                  "resolvedSettlementIds": [
-                    7
-                  ],
-                  "resolvedSettlements": [
-                    {
-                      "rowId": 7,
-                      "name": "Bryne",
-                      "municipality": "time"
-                    }
-                  ],
-                  "classifiedMeetingTypeIds": [
-                    15
                   ],
                   "organizationIds": [
                     "ORG-0002"
@@ -2117,7 +1955,7 @@
         "name": "Klepp",
         "eventsTable": 1193659,
         "sourcesTable": 1193663,
-        "created": 0,
+        "created": 4,
         "updated": 593,
         "errors": 0,
         "rawErrors": 0,
@@ -3639,8 +3477,8 @@
               ],
               "sampleEvents": [
                 {
-                  "title": "Gudstjeneste kl.11.00-12.30",
-                  "location": "",
+                  "title": "TRE18",
+                  "location": "Fredheim Arena, Årsvollveien 21, 4312 Sandnes, Norge",
                   "settlementHint": "",
                   "municipalityHint": "",
                   "meetingTypeHint": "",
@@ -3655,15 +3493,15 @@
                     }
                   ],
                   "classifiedMeetingTypeIds": [
-                    1
+                    15
                   ],
                   "organizationIds": [
                     "ORG-0008"
                   ]
                 },
                 {
-                  "title": "Gudstjeneste kl.11.00-12.30",
-                  "location": "",
+                  "title": "TRE18",
+                  "location": "Fredheim Arena, Årsvollveien 21, 4312 Sandnes, Norge",
                   "settlementHint": "",
                   "municipalityHint": "",
                   "meetingTypeHint": "",
@@ -3678,15 +3516,15 @@
                     }
                   ],
                   "classifiedMeetingTypeIds": [
-                    1
+                    15
                   ],
                   "organizationIds": [
                     "ORG-0008"
                   ]
                 },
                 {
-                  "title": "Gudstjeneste kl.11.00-12.30",
-                  "location": "",
+                  "title": "TRE18",
+                  "location": "Fredheim Arena, Årsvollveien 21, 4312 Sandnes, Norge",
                   "settlementHint": "",
                   "municipalityHint": "",
                   "meetingTypeHint": "",
@@ -3701,15 +3539,15 @@
                     }
                   ],
                   "classifiedMeetingTypeIds": [
-                    1
+                    15
                   ],
                   "organizationIds": [
                     "ORG-0008"
                   ]
                 },
                 {
-                  "title": "Gudstjeneste kl.11.00-12.30",
-                  "location": "",
+                  "title": "Zoom",
+                  "location": "1. etasje Fredheim Arena",
                   "settlementHint": "",
                   "municipalityHint": "",
                   "meetingTypeHint": "",
@@ -3724,15 +3562,15 @@
                     }
                   ],
                   "classifiedMeetingTypeIds": [
-                    1
+                    15
                   ],
                   "organizationIds": [
                     "ORG-0008"
                   ]
                 },
                 {
-                  "title": "Gudstjeneste kl.11.00-12.30",
-                  "location": "",
+                  "title": "Zoom",
+                  "location": "1. etasje Fredheim Arena",
                   "settlementHint": "",
                   "municipalityHint": "",
                   "meetingTypeHint": "",
@@ -3747,15 +3585,15 @@
                     }
                   ],
                   "classifiedMeetingTypeIds": [
-                    1
+                    15
                   ],
                   "organizationIds": [
                     "ORG-0008"
                   ]
                 },
                 {
-                  "title": "Gudstjeneste kl.11.00-12.30",
-                  "location": "",
+                  "title": "Zoom",
+                  "location": "1. etasje Fredheim Arena",
                   "settlementHint": "",
                   "municipalityHint": "",
                   "meetingTypeHint": "",
@@ -3770,15 +3608,15 @@
                     }
                   ],
                   "classifiedMeetingTypeIds": [
-                    1
+                    15
                   ],
                   "organizationIds": [
                     "ORG-0008"
                   ]
                 },
                 {
-                  "title": "Gudstjeneste kl.11.00-12.30",
-                  "location": "",
+                  "title": "Zoom",
+                  "location": "1. etasje Fredheim Arena",
                   "settlementHint": "",
                   "municipalityHint": "",
                   "meetingTypeHint": "",
@@ -3793,15 +3631,15 @@
                     }
                   ],
                   "classifiedMeetingTypeIds": [
-                    1
+                    15
                   ],
                   "organizationIds": [
                     "ORG-0008"
                   ]
                 },
                 {
-                  "title": "Gudstjeneste kl.11.00-12.30",
-                  "location": "",
+                  "title": "Zoom",
+                  "location": "1. etasje Fredheim Arena",
                   "settlementHint": "",
                   "municipalityHint": "",
                   "meetingTypeHint": "",
@@ -3816,15 +3654,15 @@
                     }
                   ],
                   "classifiedMeetingTypeIds": [
-                    1
+                    15
                   ],
                   "organizationIds": [
                     "ORG-0008"
                   ]
                 },
                 {
-                  "title": "Gudstjeneste kl.11.00-12.30",
-                  "location": "",
+                  "title": "Zoom",
+                  "location": "1. etasje Fredheim Arena",
                   "settlementHint": "",
                   "municipalityHint": "",
                   "meetingTypeHint": "",
@@ -3839,15 +3677,15 @@
                     }
                   ],
                   "classifiedMeetingTypeIds": [
-                    1
+                    15
                   ],
                   "organizationIds": [
                     "ORG-0008"
                   ]
                 },
                 {
-                  "title": "Gudstjeneste kl.11.00-12.30",
-                  "location": "",
+                  "title": "Zoom",
+                  "location": "1. etasje Fredheim Arena",
                   "settlementHint": "",
                   "municipalityHint": "",
                   "meetingTypeHint": "",
@@ -3862,15 +3700,15 @@
                     }
                   ],
                   "classifiedMeetingTypeIds": [
-                    1
+                    15
                   ],
                   "organizationIds": [
                     "ORG-0008"
                   ]
                 },
                 {
-                  "title": "Gudstjeneste kl.11.00-12.30",
-                  "location": "",
+                  "title": "Zoom",
+                  "location": "1. etasje Fredheim Arena",
                   "settlementHint": "",
                   "municipalityHint": "",
                   "meetingTypeHint": "",
@@ -3885,14 +3723,14 @@
                     }
                   ],
                   "classifiedMeetingTypeIds": [
-                    1
+                    15
                   ],
                   "organizationIds": [
                     "ORG-0008"
                   ]
                 },
                 {
-                  "title": "Gudstjeneste kl.11.00-12.30",
+                  "title": "Aktiv Søndag gudstjeneste kl.11.00-12.00",
                   "location": "",
                   "settlementHint": "",
                   "municipalityHint": "",
@@ -5221,112 +5059,41 @@
     "cleanupFinishedEvents": {
       "preImport": {
         "phase": "pre-import",
-        "deleted": 21,
-        "areas": [
-          {
-            "area": "default",
-            "areaName": "Felles",
-            "scanned": 1890,
-            "todayOslo": "2026-12-23",
-            "historyRetentionDays": 31,
-            "historyCutoffOslo": "2026-11-22",
-            "completedByEndTime": 2,
-            "completedByStartDate": 0,
-            "invalidDateRows": 0,
-            "candidates": 2,
-            "deleted": 2
-          },
-          {
-            "area": "time",
-            "areaName": "Time",
-            "scanned": 584,
-            "todayOslo": "2026-12-23",
-            "historyRetentionDays": 31,
-            "historyCutoffOslo": "2026-11-22",
-            "completedByEndTime": 3,
-            "completedByStartDate": 0,
-            "invalidDateRows": 0,
-            "candidates": 3,
-            "deleted": 3
-          },
-          {
-            "area": "klepp",
-            "areaName": "Klepp",
-            "scanned": 769,
-            "todayOslo": "2026-12-23",
-            "historyRetentionDays": 31,
-            "historyCutoffOslo": "2026-11-22",
-            "completedByEndTime": 3,
-            "completedByStartDate": 0,
-            "invalidDateRows": 0,
-            "candidates": 3,
-            "deleted": 3
-          },
-          {
-            "area": "sandnes",
-            "areaName": "Sandnes",
-            "scanned": 2368,
-            "todayOslo": "2026-12-23",
-            "historyRetentionDays": 31,
-            "historyCutoffOslo": "2026-11-22",
-            "completedByEndTime": 11,
-            "completedByStartDate": 0,
-            "invalidDateRows": 0,
-            "candidates": 11,
-            "deleted": 11
-          },
-          {
-            "area": "stavanger",
-            "areaName": "Stavanger",
-            "scanned": 138,
-            "todayOslo": "2026-12-23",
-            "historyRetentionDays": 31,
-            "historyCutoffOslo": "2026-11-22",
-            "completedByEndTime": 2,
-            "completedByStartDate": 0,
-            "invalidDateRows": 0,
-            "candidates": 2,
-            "deleted": 2
-          }
-        ]
-      },
-      "postImport": {
-        "phase": "post-import",
-        "deleted": 2,
+        "deleted": 10,
         "areas": [
           {
             "area": "default",
             "areaName": "Felles",
             "scanned": 1888,
-            "todayOslo": "2026-12-23",
+            "todayOslo": "2026-12-24",
             "historyRetentionDays": 31,
-            "historyCutoffOslo": "2026-11-22",
-            "completedByEndTime": 0,
-            "completedByStartDate": 0,
+            "historyCutoffOslo": "2026-11-23",
+            "completedByEndTime": 2,
+            "completedByStartDate": 5,
             "invalidDateRows": 0,
-            "candidates": 0,
-            "deleted": 0
+            "candidates": 7,
+            "deleted": 7
           },
           {
             "area": "time",
             "areaName": "Time",
             "scanned": 582,
-            "todayOslo": "2026-12-23",
+            "todayOslo": "2026-12-24",
             "historyRetentionDays": 31,
-            "historyCutoffOslo": "2026-11-22",
-            "completedByEndTime": 0,
+            "historyCutoffOslo": "2026-11-23",
+            "completedByEndTime": 1,
             "completedByStartDate": 0,
             "invalidDateRows": 0,
-            "candidates": 0,
-            "deleted": 0
+            "candidates": 1,
+            "deleted": 1
           },
           {
             "area": "klepp",
             "areaName": "Klepp",
             "scanned": 766,
-            "todayOslo": "2026-12-23",
+            "todayOslo": "2026-12-24",
             "historyRetentionDays": 31,
-            "historyCutoffOslo": "2026-11-22",
+            "historyCutoffOslo": "2026-11-23",
             "completedByEndTime": 0,
             "completedByStartDate": 0,
             "invalidDateRows": 0,
@@ -5337,9 +5104,80 @@
             "area": "sandnes",
             "areaName": "Sandnes",
             "scanned": 2357,
-            "todayOslo": "2026-12-23",
+            "todayOslo": "2026-12-24",
             "historyRetentionDays": 31,
-            "historyCutoffOslo": "2026-11-22",
+            "historyCutoffOslo": "2026-11-23",
+            "completedByEndTime": 1,
+            "completedByStartDate": 0,
+            "invalidDateRows": 0,
+            "candidates": 1,
+            "deleted": 1
+          },
+          {
+            "area": "stavanger",
+            "areaName": "Stavanger",
+            "scanned": 134,
+            "todayOslo": "2026-12-24",
+            "historyRetentionDays": 31,
+            "historyCutoffOslo": "2026-11-23",
+            "completedByEndTime": 1,
+            "completedByStartDate": 0,
+            "invalidDateRows": 0,
+            "candidates": 1,
+            "deleted": 1
+          }
+        ]
+      },
+      "postImport": {
+        "phase": "post-import",
+        "deleted": 0,
+        "areas": [
+          {
+            "area": "default",
+            "areaName": "Felles",
+            "scanned": 1881,
+            "todayOslo": "2026-12-24",
+            "historyRetentionDays": 31,
+            "historyCutoffOslo": "2026-11-23",
+            "completedByEndTime": 0,
+            "completedByStartDate": 0,
+            "invalidDateRows": 0,
+            "candidates": 0,
+            "deleted": 0
+          },
+          {
+            "area": "time",
+            "areaName": "Time",
+            "scanned": 581,
+            "todayOslo": "2026-12-24",
+            "historyRetentionDays": 31,
+            "historyCutoffOslo": "2026-11-23",
+            "completedByEndTime": 0,
+            "completedByStartDate": 0,
+            "invalidDateRows": 0,
+            "candidates": 0,
+            "deleted": 0
+          },
+          {
+            "area": "klepp",
+            "areaName": "Klepp",
+            "scanned": 770,
+            "todayOslo": "2026-12-24",
+            "historyRetentionDays": 31,
+            "historyCutoffOslo": "2026-11-23",
+            "completedByEndTime": 0,
+            "completedByStartDate": 0,
+            "invalidDateRows": 0,
+            "candidates": 0,
+            "deleted": 0
+          },
+          {
+            "area": "sandnes",
+            "areaName": "Sandnes",
+            "scanned": 2356,
+            "todayOslo": "2026-12-24",
+            "historyRetentionDays": 31,
+            "historyCutoffOslo": "2026-11-23",
             "completedByEndTime": 0,
             "completedByStartDate": 0,
             "invalidDateRows": 0,
@@ -5349,15 +5187,15 @@
           {
             "area": "stavanger",
             "areaName": "Stavanger",
-            "scanned": 136,
-            "todayOslo": "2026-12-23",
+            "scanned": 133,
+            "todayOslo": "2026-12-24",
             "historyRetentionDays": 31,
-            "historyCutoffOslo": "2026-11-22",
-            "completedByEndTime": 2,
+            "historyCutoffOslo": "2026-11-23",
+            "completedByEndTime": 0,
             "completedByStartDate": 0,
             "invalidDateRows": 0,
-            "candidates": 2,
-            "deleted": 2
+            "candidates": 0,
+            "deleted": 0
           }
         ]
       }
@@ -5838,121 +5676,6 @@
       "description": "Latest event details: https://imikirken.eventcalendarapp.com/u/20203/468024 --- LETER DU ETTER NOE MER? PRØV ALPHA Har du noen gang lurt på hvorfor vi egentlig er her, om Gud finnes – eller om det finnes en større mening med livet? Alpha er et gratis kurs der vi utforsker kristen tro sammen. Her kan du stille spørsmål og oppdage troen i ditt eget tempo, sammen med andre. En uformell setting med ekte samtaler, god mat og nye folk. Kom akkurat som du er: med tro eller med tvil.",
       "sourceUrl": "https://api.eventcalendarapp.com/ics/5583/e4776c64-6c86-49b3-809d-26187346ac52",
       "source": "IMI-kirken",
-      "active": true
-    },
-    {
-      "id": "EVT-09383559426B",
-      "title": "Avskjedsforedrag",
-      "startTime": "2026-11-22T17:00:00Z",
-      "endTime": "2026-11-22T19:30:00Z",
-      "meetingTypes": [
-        "Annet"
-      ],
-      "organizationIds": [
-        "ORG-0001"
-      ],
-      "organizations": [
-        "Den norske kirke"
-      ],
-      "organizer": "Høle sokn",
-      "location": "Kyrkjetunet på Høle, Hølenesveien 1, 4308 Sandnes",
-      "settlement": "Høle",
-      "municipality": "Sandnes",
-      "description": "",
-      "sourceUrl": "https://skjerikirken.no/arrangement/avskjedsforedrag-c7c869035d25",
-      "source": "Den norske kirke – Sandnes",
-      "active": true
-    },
-    {
-      "id": "EVT-69EC264B39EE",
-      "title": "Brusand Søndagsmøte ImF",
-      "startTime": "2026-11-22T18:00:00Z",
-      "endTime": "2026-11-22T19:30:00Z",
-      "meetingTypes": [
-        "Misjon"
-      ],
-      "organizationIds": [
-        "ORG-0008"
-      ],
-      "organizations": [
-        "Indremisjonsforbundet"
-      ],
-      "organizer": "OBS Bedehus",
-      "location": "Brusand Bedehus",
-      "settlement": "Brusand",
-      "municipality": "Hå",
-      "description": "Søndagsmøte ImF Tale Magne Wold Sang av Riskakameratene Kollekt Alle Velkomne!",
-      "sourceUrl": "https://calendar.google.com/calendar/ical/brusand%40obsbedehus.no/public/basic.ics",
-      "source": "OBS Bedehus",
-      "active": true
-    },
-    {
-      "id": "EVT-1003056A75E6",
-      "title": "Pubkirka",
-      "startTime": "2026-11-22T18:00:00Z",
-      "endTime": "2026-11-22T22:00:00Z",
-      "meetingTypes": [
-        "Gudstjeneste",
-        "Sang / musikk"
-      ],
-      "organizationIds": [
-        "ORG-0001",
-        "ORG-0007"
-      ],
-      "organizations": [
-        "Den norske kirke",
-        "Normisjon"
-      ],
-      "organizer": "IMI-kirken",
-      "location": "Kirkegaten 36",
-      "settlement": "Tjensvoll",
-      "municipality": "Stavanger",
-      "description": "Latest event details: https://imikirken.eventcalendarapp.com/u/20203/467889 --- Vi ønsker at dette skal være et lavterskel-gudstjenestetilbud ute på byen. Derfor velger vi en litt enklere form enn det man finner i en vanlig gudstjeneste i Den norske kirke, og en litt kortere gudstjeneste enn den man får i hovedkirken til IMI. Vi håper at avslappede rammer på pub vil skape en god opplevelse for dem som kommer. Dørene åpner klokken 18.30 og gudstjeneste starter kl. 19.00. Etterpå blir det god tid til å henge sammen, diskutere tro og vitenskap eller komme med spørsmål og synspunkt på alt som handler om den kristne tro. Det er også mulig å bli bedt for, for dem som ønsker det.",
-      "sourceUrl": "https://api.eventcalendarapp.com/ics/5583/e4776c64-6c86-49b3-809d-26187346ac52",
-      "source": "IMI-kirken",
-      "active": true
-    },
-    {
-      "id": "EVT-9834A00C86EA",
-      "title": "Kveldsgudsteneste",
-      "startTime": "2026-11-22T18:00:14Z",
-      "endTime": "2026-11-22T19:15:14Z",
-      "meetingTypes": [
-        "Gudstjeneste",
-        "Sang / musikk"
-      ],
-      "organizationIds": [
-        "ORG-0001"
-      ],
-      "organizations": [
-        "Den norske kirke"
-      ],
-      "organizer": "Bryne sokn",
-      "location": "Bryne kyrkje, Brynevegen 9, 4340 Bryne",
-      "settlement": "Bryne",
-      "municipality": "Time",
-      "description": "Tema trushistorier: Jon Torger Hetland, dagleg leiar i Bryne kyrkje, fortel. Gudstenesteleiing: Lars Sigurd Fjelde Tjelle og Per Olav Egeland. Musikk: Songgruppa Shalom. Nattverd. Bønevandring ved Heidi Strand Harboe",
-      "sourceUrl": "https://skjerikirken.no/arrangement/kveldsgudsteneste-f28c496ecb70",
-      "source": "Den norske kirke – Time",
-      "active": true
-    },
-    {
-      "id": "EVT-6AACE8D3F49C",
-      "title": "G2",
-      "startTime": "2026-11-22T18:30:00Z",
-      "endTime": "2026-11-22T19:30:00Z",
-      "meetingTypes": [
-        "Misjon"
-      ],
-      "organizationIds": [],
-      "organizations": [],
-      "organizer": "Vigrestad Misjonshus",
-      "location": "Vigrestad Misjonshus",
-      "settlement": "Vigrestad",
-      "municipality": "Hå",
-      "description": "",
-      "sourceUrl": "https://calendar.google.com/calendar/ical/c31ebf75ce40366d5917a6c5660f5f04caa81fe89f14f4f387198d8b973a3969%40group.calendar.google.com/public/basic.ics",
-      "source": "Vigrestad Misjonshus Hovedsal",
       "active": true
     },
     {
@@ -114718,6 +114441,75 @@
       "active": true
     },
     {
+      "id": "EVT-29678A67C4D4",
+      "title": "Barnehage (gymsal)",
+      "startTime": "2027-12-23T08:30:00Z",
+      "endTime": "2027-12-23T09:30:00Z",
+      "meetingTypes": [
+        "Annet"
+      ],
+      "organizationIds": [
+        "ORG-0004"
+      ],
+      "organizations": [
+        "Misjonssambandet"
+      ],
+      "organizer": "Kleppe Bedehus",
+      "location": "Kleppe Bedehus",
+      "settlement": "Kleppe",
+      "municipality": "Klepp",
+      "description": "",
+      "sourceUrl": "https://www.google.com/calendar/event?eid=dHA5aDl2cmlucGV1YTFqNWo2OW1jYnVlaGJfMjAyNzEyMjNUMDgzMDAwWiBiOGlvM2Q4Z3FiaGFkcGN1dmVvdmhkcTFmY0Bn&ctz=Europe/Oslo",
+      "source": "Kleppe Bedehus",
+      "active": true
+    },
+    {
+      "id": "EVT-5F8AC408381E",
+      "title": "Barnehage (gymsal)",
+      "startTime": "2027-12-23T09:00:00Z",
+      "endTime": "2027-12-23T10:00:00Z",
+      "meetingTypes": [
+        "Annet"
+      ],
+      "organizationIds": [
+        "ORG-0004"
+      ],
+      "organizations": [
+        "Misjonssambandet"
+      ],
+      "organizer": "Kleppe Bedehus",
+      "location": "Kleppe Bedehus",
+      "settlement": "Kleppe",
+      "municipality": "Klepp",
+      "description": "V/ Harald Andreas",
+      "sourceUrl": "https://www.google.com/calendar/event?eid=MjMycDFhZTBtcjE0cG52cmw2dGJrb2xodnBfMjAyNzEyMjNUMDkwMDAwWiBiOGlvM2Q4Z3FiaGFkcGN1dmVvdmhkcTFmY0Bn&ctz=Europe/Oslo",
+      "source": "Kleppe Bedehus",
+      "active": true
+    },
+    {
+      "id": "EVT-762AF1B40966",
+      "title": "Fokus barnelek (gymsal)",
+      "startTime": "2027-12-23T15:00:00Z",
+      "endTime": "2027-12-23T17:00:00Z",
+      "meetingTypes": [
+        "Annet"
+      ],
+      "organizationIds": [
+        "ORG-0004"
+      ],
+      "organizations": [
+        "Misjonssambandet"
+      ],
+      "organizer": "Kleppe Bedehus",
+      "location": "Kleppe Bedehus",
+      "settlement": "Kleppe",
+      "municipality": "Klepp",
+      "description": "v/ Harald andreas",
+      "sourceUrl": "https://www.google.com/calendar/event?eid=NnRtaDZtOWdhcmIzbzYxdGpoNG9wNjVpZzlfMjAyNzEyMjNUMTUwMDAwWiBiOGlvM2Q4Z3FiaGFkcGN1dmVvdmhkcTFmY0Bn&ctz=Europe/Oslo",
+      "source": "Kleppe Bedehus",
+      "active": true
+    },
+    {
       "id": "EVT-D8E2395704B2",
       "title": "Språkverkstedet",
       "startTime": "2027-12-23T16:00:00Z",
@@ -114761,6 +114553,29 @@
       "description": "Kontaktperson: Elisabeth kvindesland 18:30-22:30.",
       "sourceUrl": "https://calendar.google.com/calendar/ical/fredheimarena.no_05imi8f3cfd98u7i9059oc7lq0%40group.calendar.google.com/public/basic.ics",
       "source": "Fredheim Arena",
+      "active": true
+    },
+    {
+      "id": "EVT-39BDFA312F64",
+      "title": "Torsdagsmøte (lille sal)",
+      "startTime": "2027-12-23T18:30:00Z",
+      "endTime": "2027-12-23T20:00:00Z",
+      "meetingTypes": [
+        "Møte"
+      ],
+      "organizationIds": [
+        "ORG-0004"
+      ],
+      "organizations": [
+        "Misjonssambandet"
+      ],
+      "organizer": "Kleppe Bedehus",
+      "location": "Kleppe Bedehus",
+      "settlement": "Kleppe",
+      "municipality": "Klepp",
+      "description": "",
+      "sourceUrl": "https://www.google.com/calendar/event?eid=MWtzaTk4czUzMGgyazNqb3UyNjZncGRucmRfMjAyNzEyMjNUMTgzMDAwWiBiOGlvM2Q4Z3FiaGFkcGN1dmVvdmhkcTFmY0Bn&ctz=Europe/Oslo",
+      "source": "Kleppe Bedehus",
       "active": true
     },
     {
@@ -115105,7 +114920,7 @@
     "storsamlingNaerboSpeaker": {
       "version": "V003",
       "source": "https://storsamling.no/",
-      "generatedAt": "2026-12-23T19:04:22.259Z",
+      "generatedAt": "2026-12-24T00:26:48.591Z",
       "fullDateEntries": 0,
       "monthDayEntries": 3,
       "targetEvents": 20,
