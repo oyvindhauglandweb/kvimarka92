@@ -1,7 +1,921 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T19:54:04.538Z",
+  "generatedAt": "2026-12-26T00:03:25.860Z",
   "imports": [
+    {
+      "generatedAt": "2026-12-26T00:03:25.860Z",
+      "engineVersion": "v491-31-day-event-history-2026-10-26",
+      "ok": false,
+      "startedAt": "2026-12-25T23:59:04.085Z",
+      "finishedAt": "2026-12-26T00:02:41.586Z",
+      "eventCount": 4721,
+      "created": 3,
+      "updated": 3485,
+      "errors": 6,
+      "rawErrors": 6,
+      "sourceCount": 36,
+      "successfulSources": 30,
+      "failedSources": [
+        {
+          "area": "default",
+          "sourceId": "SRC-0001",
+          "name": "Nærbø Bedehus",
+          "error": "Kildevern: Nærbø Bedehus ga bare 39 arrangementer mot 271 aktive fra før. Eksisterende data beholdes.",
+          "consecutiveFailures": 1,
+          "threshold": 1
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0006",
+          "name": "Varhaug Misjonshus",
+          "error": "Varhaug-parser fant ingen arrangementer",
+          "consecutiveFailures": 1,
+          "threshold": 1
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0021",
+          "name": "Vigrestad Misjonshus Småsal",
+          "error": "Vigrestad-underkilde SRC-0021 ga ingen arrangementer i importvinduet",
+          "consecutiveFailures": 1,
+          "threshold": 1
+        },
+        {
+          "area": "time",
+          "sourceId": "SRC-0008",
+          "name": "Bryne Frikyrkje",
+          "error": "Kildevern: Bryne Frikyrkje ga bare 5 arrangementer mot 141 aktive fra før. Eksisterende data beholdes.",
+          "consecutiveFailures": 1,
+          "threshold": 1
+        },
+        {
+          "area": "time",
+          "sourceId": "SRC-0028",
+          "name": "Lye Forsamlingshus",
+          "error": "Lye-parser fant ingen arrangementer i listevisningen (4 side(r) lest)",
+          "consecutiveFailures": 1,
+          "threshold": 1
+        },
+        {
+          "area": "sandnes",
+          "sourceId": "SRC-0014",
+          "name": "Misjonssalen Sandnes",
+          "error": "Misjonssalen Sandnes: fant bare 10 framtidige arrangementer. Månedsfanene ser ikke ut til å være lest korrekt. [{\"source\":\"Søndagsmøter\",\"gid\":\"0\",\"count\":0,\"error\":\"Kunne ikke hente kilde etter 3 forsøk (Error): https://docs.google.com/spreadsheets/d/1QIqEQEvcrDAwYOP2LFxuqPR22c3cqnPIdcqqvdSXTKs/export?format=csv&gid=0\"},{\"source\":\"Søndagsmøter\",\"gid\":\"515151619\",\"count\":8},{\"source\":\"Søndagsmøter\",\"gid\":\"1230523608\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Jan\",\"gid\":\"333785652\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Feb\",\"gid\":\"1355663053\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Mar\",\"gid\":\"506321597\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Apr\",\"gid\":\"374347218\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Mai\",\"gid\":\"2112622955\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Jun\",\"gid\":\"1274541894\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Jul\",\"gid\":\"1047102403\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Aug\",\"gid\":\"588407939\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Sep\",\"gid\":\"1860175167\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Okt\",\"gid\":\"2060181791\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Nov\",\"gid\":\"1877265830\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Des\",\"gid\":\"194282705\",\"count\":2}]",
+          "consecutiveFailures": 1,
+          "threshold": 1
+        }
+      ],
+      "suppressedSourceFailures": [],
+      "rawFailedSources": [
+        {
+          "area": "default",
+          "sourceId": "SRC-0001",
+          "name": "Nærbø Bedehus",
+          "error": "Kildevern: Nærbø Bedehus ga bare 39 arrangementer mot 271 aktive fra før. Eksisterende data beholdes."
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0006",
+          "name": "Varhaug Misjonshus",
+          "error": "Varhaug-parser fant ingen arrangementer"
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0021",
+          "name": "Vigrestad Misjonshus Småsal",
+          "error": "Vigrestad-underkilde SRC-0021 ga ingen arrangementer i importvinduet"
+        },
+        {
+          "area": "time",
+          "sourceId": "SRC-0008",
+          "name": "Bryne Frikyrkje",
+          "error": "Kildevern: Bryne Frikyrkje ga bare 5 arrangementer mot 141 aktive fra før. Eksisterende data beholdes."
+        },
+        {
+          "area": "time",
+          "sourceId": "SRC-0028",
+          "name": "Lye Forsamlingshus",
+          "error": "Lye-parser fant ingen arrangementer i listevisningen (4 side(r) lest)"
+        },
+        {
+          "area": "sandnes",
+          "sourceId": "SRC-0014",
+          "name": "Misjonssalen Sandnes",
+          "error": "Misjonssalen Sandnes: fant bare 10 framtidige arrangementer. Månedsfanene ser ikke ut til å være lest korrekt. [{\"source\":\"Søndagsmøter\",\"gid\":\"0\",\"count\":0,\"error\":\"Kunne ikke hente kilde etter 3 forsøk (Error): https://docs.google.com/spreadsheets/d/1QIqEQEvcrDAwYOP2LFxuqPR22c3cqnPIdcqqvdSXTKs/export?format=csv&gid=0\"},{\"source\":\"Søndagsmøter\",\"gid\":\"515151619\",\"count\":8},{\"source\":\"Søndagsmøter\",\"gid\":\"1230523608\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Jan\",\"gid\":\"333785652\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Feb\",\"gid\":\"1355663053\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Mar\",\"gid\":\"506321597\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Apr\",\"gid\":\"374347218\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Mai\",\"gid\":\"2112622955\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Jun\",\"gid\":\"1274541894\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Jul\",\"gid\":\"1047102403\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Aug\",\"gid\":\"588407939\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Sep\",\"gid\":\"1860175167\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Okt\",\"gid\":\"2060181791\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Nov\",\"gid\":\"1877265830\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Des\",\"gid\":\"194282705\",\"count\":2}]"
+        }
+      ],
+      "areas": [
+        {
+          "key": "default",
+          "name": "Felles",
+          "eventsTable": 1137493,
+          "sourcesTable": 1137506,
+          "created": 2,
+          "updated": 1178,
+          "errors": 3,
+          "rawErrors": 3,
+          "sourceCount": 21
+        },
+        {
+          "key": "time",
+          "name": "Time",
+          "eventsTable": 1193653,
+          "sourcesTable": 1193657,
+          "created": 0,
+          "updated": 248,
+          "errors": 2,
+          "rawErrors": 2,
+          "sourceCount": 7
+        },
+        {
+          "key": "klepp",
+          "name": "Klepp",
+          "eventsTable": 1193659,
+          "sourcesTable": 1193663,
+          "created": 1,
+          "updated": 591,
+          "errors": 0,
+          "rawErrors": 0,
+          "sourceCount": 3
+        },
+        {
+          "key": "sandnes",
+          "name": "Sandnes",
+          "eventsTable": 1144908,
+          "sourcesTable": 1144922,
+          "created": 0,
+          "updated": 1355,
+          "errors": 1,
+          "rawErrors": 1,
+          "sourceCount": 4
+        },
+        {
+          "key": "stavanger",
+          "name": "Stavanger",
+          "eventsTable": 1146207,
+          "sourcesTable": 1146151,
+          "created": 0,
+          "updated": 113,
+          "errors": 0,
+          "rawErrors": 0,
+          "sourceCount": 1
+        }
+      ],
+      "sourceResults": [
+        {
+          "area": "default",
+          "sourceId": "SRC-0001",
+          "name": "Nærbø Bedehus",
+          "created": 0,
+          "updated": 21,
+          "skipped": 0,
+          "error": "Kildevern: Nærbø Bedehus ga bare 39 arrangementer mot 271 aktive fra før. Eksisterende data beholdes.",
+          "consecutiveFailures": 1,
+          "alarm": true,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0002",
+          "name": "Pinsemenigheten Betel",
+          "created": 0,
+          "updated": 347,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0003",
+          "name": "Den norske kirke – Hå",
+          "created": 0,
+          "updated": 315,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0004",
+          "name": "Ogna Misjonsforsamling",
+          "created": 0,
+          "updated": 1,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0005",
+          "name": "OBS Bedehus",
+          "created": 0,
+          "updated": 23,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0006",
+          "name": "Varhaug Misjonshus",
+          "created": 0,
+          "updated": 0,
+          "skipped": 0,
+          "error": "Varhaug-parser fant ingen arrangementer",
+          "consecutiveFailures": 1,
+          "alarm": true,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0007",
+          "name": "Vigrestad Misjonshus",
+          "created": 0,
+          "updated": 131,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0016",
+          "name": "Vigrestad Misjonshus Hovedsal",
+          "created": 0,
+          "updated": 192,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0017",
+          "name": "Vigrestad Misjonshus Fuglareiret",
+          "created": 0,
+          "updated": 10,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0018",
+          "name": "Vigrestad Misjonshus Baksal nord",
+          "created": 1,
+          "updated": 53,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": [
+            {
+              "rowId": 85879,
+              "eventId": "EVT-EE79C3711B56",
+              "title": "Privat",
+              "startTime": "2027-12-25T12:00:00Z",
+              "endTime": "2027-12-25T19:00:00Z",
+              "organizer": "Vigrestad Misjonshus",
+              "location": "Vigrestad Misjonshus",
+              "source": "Vigrestad Misjonshus Baksal nord",
+              "sourceEventId": "vigrestad-src-0018-tf2505idb5squea29pomo7m65s@google.com",
+              "active": true
+            }
+          ]
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0019",
+          "name": "Vigrestad Misjonshus Baksal sør",
+          "created": 0,
+          "updated": 6,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0020",
+          "name": "Vigrestad Misjonshus Kjøkken",
+          "created": 0,
+          "updated": 1,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0021",
+          "name": "Vigrestad Misjonshus Småsal",
+          "created": 0,
+          "updated": 0,
+          "skipped": 0,
+          "error": "Vigrestad-underkilde SRC-0021 ga ingen arrangementer i importvinduet",
+          "consecutiveFailures": 1,
+          "alarm": true,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0022",
+          "name": "Vigrestad Misjonshus Matsal",
+          "created": 0,
+          "updated": 12,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0023",
+          "name": "Vigrestad Misjonshus Festsal og salong",
+          "created": 0,
+          "updated": 9,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0024",
+          "name": "Vigrestad Misjonshus Kjøkken nede",
+          "created": 1,
+          "updated": 20,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": [
+            {
+              "rowId": 85880,
+              "eventId": "EVT-4E87E7073CF9",
+              "title": "Privat",
+              "startTime": "2027-12-25T12:00:00Z",
+              "endTime": "2027-12-25T19:00:00Z",
+              "organizer": "Vigrestad Misjonshus",
+              "location": "Vigrestad Misjonshus",
+              "source": "Vigrestad Misjonshus Kjøkken nede",
+              "sourceEventId": "vigrestad-src-0024-2600dkv3idqp49qnvrrfiihsk0@google.com",
+              "active": true
+            }
+          ]
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0025",
+          "name": "Vigrestad Misjonshus Ope hus",
+          "created": 0,
+          "updated": 14,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0026",
+          "name": "Vigrestad Misjonshus Låffte",
+          "created": 0,
+          "updated": 1,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "SRC-0031",
+          "name": "Tryggheim",
+          "created": 0,
+          "updated": 0,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "GENERATED-NARBO-UNGDOMSLAGET",
+          "name": "Ungdomslaget Nærbø (generert)",
+          "created": 0,
+          "updated": 22,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "default",
+          "sourceId": "NLM-SOR-JAEREN",
+          "name": "NLM region sørvest",
+          "created": 0,
+          "updated": 0,
+          "skipped": 138,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "time",
+          "sourceId": "SRC-0008",
+          "name": "Bryne Frikyrkje",
+          "created": 0,
+          "updated": 0,
+          "skipped": 0,
+          "error": "Kildevern: Bryne Frikyrkje ga bare 5 arrangementer mot 141 aktive fra før. Eksisterende data beholdes.",
+          "consecutiveFailures": 1,
+          "alarm": true,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "time",
+          "sourceId": "SRC-0011",
+          "name": "Bedehuskirken",
+          "created": 0,
+          "updated": 15,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "time",
+          "sourceId": "SRC-0012",
+          "name": "Den norske kirke – Time",
+          "created": 0,
+          "updated": 164,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "time",
+          "sourceId": "SRC-0028",
+          "name": "Lye Forsamlingshus",
+          "created": 0,
+          "updated": 0,
+          "skipped": 0,
+          "error": "Lye-parser fant ingen arrangementer i listevisningen (4 side(r) lest)",
+          "consecutiveFailures": 1,
+          "alarm": true,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "time",
+          "sourceId": "SRC-0029",
+          "name": "Fotland Bedehus",
+          "created": 0,
+          "updated": 0,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "time",
+          "sourceId": "SRC-0030",
+          "name": "Frøyland Forsamlingshus",
+          "created": 0,
+          "updated": 69,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "time",
+          "sourceId": "NLM-SOR-JAEREN",
+          "name": "NLM region sørvest",
+          "created": 0,
+          "updated": 0,
+          "skipped": 138,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "klepp",
+          "sourceId": "SRC-0014",
+          "name": "Klepp Frikyrkje",
+          "created": 0,
+          "updated": 25,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "klepp",
+          "sourceId": "SRC-0015",
+          "name": "Kleppe Bedehus",
+          "created": 1,
+          "updated": 566,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": [
+            {
+              "rowId": 6211,
+              "eventId": "EVT-F2F9F25E9F17",
+              "title": "UF (hele huset)",
+              "startTime": "2027-12-25T17:00:00Z",
+              "endTime": "2027-12-25T22:30:00Z",
+              "organizer": "Kleppe Bedehus",
+              "location": "Kleppe Bedehus",
+              "source": "Kleppe Bedehus",
+              "sourceEventId": "kleppe-1829754000-uf (hele huset)",
+              "active": true
+            }
+          ]
+        },
+        {
+          "area": "klepp",
+          "sourceId": "NLM-SOR-JAEREN",
+          "name": "NLM region sørvest",
+          "created": 0,
+          "updated": 0,
+          "skipped": 138,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "sandnes",
+          "sourceId": "SRC-0009",
+          "name": "Fredheim Arena",
+          "created": 0,
+          "updated": 268,
+          "skipped": 1,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "sandnes",
+          "sourceId": "SRC-0010",
+          "name": "Ebeneser Misjonsforsamling",
+          "created": 0,
+          "updated": 21,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "sandnes",
+          "sourceId": "SRC-0013",
+          "name": "Den norske kirke – Sandnes",
+          "created": 0,
+          "updated": 1066,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "sandnes",
+          "sourceId": "SRC-0014",
+          "name": "Misjonssalen Sandnes",
+          "created": 0,
+          "updated": 0,
+          "skipped": 0,
+          "error": "Misjonssalen Sandnes: fant bare 10 framtidige arrangementer. Månedsfanene ser ikke ut til å være lest korrekt. [{\"source\":\"Søndagsmøter\",\"gid\":\"0\",\"count\":0,\"error\":\"Kunne ikke hente kilde etter 3 forsøk (Error): https://docs.google.com/spreadsheets/d/1QIqEQEvcrDAwYOP2LFxuqPR22c3cqnPIdcqqvdSXTKs/export?format=csv&gid=0\"},{\"source\":\"Søndagsmøter\",\"gid\":\"515151619\",\"count\":8},{\"source\":\"Søndagsmøter\",\"gid\":\"1230523608\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Jan\",\"gid\":\"333785652\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Feb\",\"gid\":\"1355663053\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Mar\",\"gid\":\"506321597\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Apr\",\"gid\":\"374347218\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Mai\",\"gid\":\"2112622955\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Jun\",\"gid\":\"1274541894\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Jul\",\"gid\":\"1047102403\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Aug\",\"gid\":\"588407939\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Sep\",\"gid\":\"1860175167\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Okt\",\"gid\":\"2060181791\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Nov\",\"gid\":\"1877265830\",\"count\":0},{\"source\":\"Rom- og aktivitetskalender\",\"sheet\":\"Des\",\"gid\":\"194282705\",\"count\":2}]",
+          "consecutiveFailures": 1,
+          "alarm": true,
+          "deferredAlarm": false,
+          "createdEvents": []
+        },
+        {
+          "area": "stavanger",
+          "sourceId": "SRC-IMI",
+          "name": "IMI-kirken",
+          "created": 0,
+          "updated": 113,
+          "skipped": 0,
+          "error": null,
+          "consecutiveFailures": 0,
+          "alarm": false,
+          "deferredAlarm": false,
+          "createdEvents": []
+        }
+      ],
+      "cleanupFinishedEvents": {
+        "preImport": {
+          "phase": "pre-import",
+          "deleted": 22,
+          "areas": [
+            {
+              "area": "default",
+              "areaName": "Felles",
+              "scanned": 1869,
+              "todayOslo": "2026-12-26",
+              "historyRetentionDays": 31,
+              "historyCutoffOslo": "2026-11-25",
+              "completedByEndTime": 1,
+              "completedByStartDate": 5,
+              "invalidDateRows": 0,
+              "candidates": 6,
+              "deleted": 6
+            },
+            {
+              "area": "time",
+              "areaName": "Time",
+              "scanned": 572,
+              "todayOslo": "2026-12-26",
+              "historyRetentionDays": 31,
+              "historyCutoffOslo": "2026-11-25",
+              "completedByEndTime": 3,
+              "completedByStartDate": 0,
+              "invalidDateRows": 0,
+              "candidates": 3,
+              "deleted": 3
+            },
+            {
+              "area": "klepp",
+              "areaName": "Klepp",
+              "scanned": 764,
+              "todayOslo": "2026-12-26",
+              "historyRetentionDays": 31,
+              "historyCutoffOslo": "2026-11-25",
+              "completedByEndTime": 4,
+              "completedByStartDate": 0,
+              "invalidDateRows": 0,
+              "candidates": 4,
+              "deleted": 4
+            },
+            {
+              "area": "sandnes",
+              "areaName": "Sandnes",
+              "scanned": 2317,
+              "todayOslo": "2026-12-26",
+              "historyRetentionDays": 31,
+              "historyCutoffOslo": "2026-11-25",
+              "completedByEndTime": 9,
+              "completedByStartDate": 0,
+              "invalidDateRows": 0,
+              "candidates": 9,
+              "deleted": 9
+            },
+            {
+              "area": "stavanger",
+              "areaName": "Stavanger",
+              "scanned": 133,
+              "todayOslo": "2026-12-26",
+              "historyRetentionDays": 31,
+              "historyCutoffOslo": "2026-11-25",
+              "completedByEndTime": 0,
+              "completedByStartDate": 0,
+              "invalidDateRows": 0,
+              "candidates": 0,
+              "deleted": 0
+            }
+          ]
+        },
+        "postImport": {
+          "phase": "post-import",
+          "deleted": 0,
+          "areas": [
+            {
+              "area": "default",
+              "areaName": "Felles",
+              "scanned": 1865,
+              "todayOslo": "2026-12-26",
+              "historyRetentionDays": 31,
+              "historyCutoffOslo": "2026-11-25",
+              "completedByEndTime": 0,
+              "completedByStartDate": 0,
+              "invalidDateRows": 0,
+              "candidates": 0,
+              "deleted": 0
+            },
+            {
+              "area": "time",
+              "areaName": "Time",
+              "scanned": 569,
+              "todayOslo": "2026-12-26",
+              "historyRetentionDays": 31,
+              "historyCutoffOslo": "2026-11-25",
+              "completedByEndTime": 0,
+              "completedByStartDate": 0,
+              "invalidDateRows": 0,
+              "candidates": 0,
+              "deleted": 0
+            },
+            {
+              "area": "klepp",
+              "areaName": "Klepp",
+              "scanned": 761,
+              "todayOslo": "2026-12-26",
+              "historyRetentionDays": 31,
+              "historyCutoffOslo": "2026-11-25",
+              "completedByEndTime": 0,
+              "completedByStartDate": 0,
+              "invalidDateRows": 0,
+              "candidates": 0,
+              "deleted": 0
+            },
+            {
+              "area": "sandnes",
+              "areaName": "Sandnes",
+              "scanned": 2308,
+              "todayOslo": "2026-12-26",
+              "historyRetentionDays": 31,
+              "historyCutoffOslo": "2026-11-25",
+              "completedByEndTime": 0,
+              "completedByStartDate": 0,
+              "invalidDateRows": 0,
+              "candidates": 0,
+              "deleted": 0
+            },
+            {
+              "area": "stavanger",
+              "areaName": "Stavanger",
+              "scanned": 133,
+              "todayOslo": "2026-12-26",
+              "historyRetentionDays": 31,
+              "historyCutoffOslo": "2026-11-25",
+              "completedByEndTime": 0,
+              "completedByStartDate": 0,
+              "invalidDateRows": 0,
+              "candidates": 0,
+              "deleted": 0
+            }
+          ]
+        }
+      },
+      "meetingTypeSync": {
+        "master": {
+          "key": "default",
+          "name": "Felles",
+          "tableId": 1137511,
+          "count": 22
+        },
+        "targets": [
+          {
+            "key": "time",
+            "name": "Time",
+            "tableId": 1193654,
+            "masterCount": 22,
+            "localBefore": 23,
+            "created": 0,
+            "updated": 0,
+            "extraLocalCount": 0,
+            "extraLocal": []
+          },
+          {
+            "key": "klepp",
+            "name": "Klepp",
+            "tableId": 1193660,
+            "masterCount": 22,
+            "localBefore": 22,
+            "created": 0,
+            "updated": 0,
+            "extraLocalCount": 0,
+            "extraLocal": []
+          },
+          {
+            "key": "sandnes",
+            "name": "Sandnes",
+            "tableId": 1144925,
+            "masterCount": 22,
+            "localBefore": 22,
+            "created": 0,
+            "updated": 0,
+            "extraLocalCount": 0,
+            "extraLocal": []
+          },
+          {
+            "key": "stavanger",
+            "name": "Stavanger",
+            "tableId": 1146150,
+            "masterCount": 22,
+            "localBefore": 22,
+            "created": 0,
+            "updated": 0,
+            "extraLocalCount": 0,
+            "extraLocal": []
+          }
+        ],
+        "deleted": 0
+      },
+      "migrations": [
+        {
+          "area": "time",
+          "areaName": "Time",
+          "matchedSourceIds": 6,
+          "matchedSourceNames": 6,
+          "oldSourcesDisabled": 0,
+          "oldEventsDeactivated": 0,
+          "deletedRows": 0
+        },
+        {
+          "area": "klepp",
+          "areaName": "Klepp",
+          "matchedSourceIds": 2,
+          "matchedSourceNames": 2,
+          "oldSourcesDisabled": 0,
+          "oldEventsDeactivated": 0,
+          "deletedRows": 0
+        },
+        {
+          "area": "sandnes",
+          "areaName": "Sandnes",
+          "matchedSourceIds": 4,
+          "matchedSourceNames": 4,
+          "oldSourcesDisabled": 0,
+          "oldEventsDeactivated": 0,
+          "deletedRows": 0
+        },
+        {
+          "area": "stavanger",
+          "areaName": "Stavanger",
+          "matchedSourceIds": 1,
+          "matchedSourceNames": 1,
+          "oldSourcesDisabled": 0,
+          "oldEventsDeactivated": 0,
+          "deletedRows": 0
+        }
+      ],
+      "snapshotDedupe": {
+        "organizer": "Vigrestad Misjonshus",
+        "duplicateGroups": 183,
+        "overlapGroups": 183,
+        "removedFromSnapshot": 288,
+        "exactDuplicatesRemoved": 6,
+        "baserowRowsChanged": 0
+      }
+    },
     {
       "generatedAt": "2026-12-25T19:54:04.538Z",
       "engineVersion": "v491-31-day-event-history-2026-10-26",
@@ -49531,899 +50445,6 @@
         "duplicateGroups": 196,
         "overlapGroups": 196,
         "removedFromSnapshot": 328,
-        "exactDuplicatesRemoved": 6,
-        "baserowRowsChanged": 0
-      }
-    },
-    {
-      "generatedAt": "2026-12-07T03:35:27.746Z",
-      "engineVersion": "v491-31-day-event-history-2026-10-26",
-      "ok": false,
-      "startedAt": "2026-12-07T03:29:42.492Z",
-      "finishedAt": "2026-12-07T03:34:16.418Z",
-      "eventCount": 4758,
-      "created": 7,
-      "updated": 3778,
-      "errors": 1,
-      "rawErrors": 1,
-      "sourceCount": 36,
-      "successfulSources": 35,
-      "failedSources": [
-        {
-          "area": "default",
-          "sourceId": "SRC-0021",
-          "name": "Vigrestad Misjonshus Småsal",
-          "error": "Vigrestad-underkilde SRC-0021 ga ingen arrangementer i importvinduet",
-          "consecutiveFailures": 1,
-          "threshold": 1
-        }
-      ],
-      "suppressedSourceFailures": [],
-      "rawFailedSources": [
-        {
-          "area": "default",
-          "sourceId": "SRC-0021",
-          "name": "Vigrestad Misjonshus Småsal",
-          "error": "Vigrestad-underkilde SRC-0021 ga ingen arrangementer i importvinduet"
-        }
-      ],
-      "areas": [
-        {
-          "key": "default",
-          "name": "Felles",
-          "eventsTable": 1137493,
-          "sourcesTable": 1137506,
-          "created": 0,
-          "updated": 1526,
-          "errors": 1,
-          "rawErrors": 1,
-          "sourceCount": 21
-        },
-        {
-          "key": "time",
-          "name": "Time",
-          "eventsTable": 1193653,
-          "sourcesTable": 1193657,
-          "created": 0,
-          "updated": 288,
-          "errors": 0,
-          "rawErrors": 0,
-          "sourceCount": 7
-        },
-        {
-          "key": "klepp",
-          "name": "Klepp",
-          "eventsTable": 1193659,
-          "sourcesTable": 1193663,
-          "created": 3,
-          "updated": 588,
-          "errors": 0,
-          "rawErrors": 0,
-          "sourceCount": 3
-        },
-        {
-          "key": "sandnes",
-          "name": "Sandnes",
-          "eventsTable": 1144908,
-          "sourcesTable": 1144922,
-          "created": 4,
-          "updated": 1357,
-          "errors": 0,
-          "rawErrors": 0,
-          "sourceCount": 4
-        },
-        {
-          "key": "stavanger",
-          "name": "Stavanger",
-          "eventsTable": 1146207,
-          "sourcesTable": 1146151,
-          "created": 0,
-          "updated": 19,
-          "errors": 0,
-          "rawErrors": 0,
-          "sourceCount": 1
-        }
-      ],
-      "sourceResults": [
-        {
-          "area": "default",
-          "sourceId": "SRC-0001",
-          "name": "Nærbø Bedehus",
-          "created": 0,
-          "updated": 265,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0002",
-          "name": "Pinsemenigheten Betel",
-          "created": 0,
-          "updated": 349,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0003",
-          "name": "Den norske kirke – Hå",
-          "created": 0,
-          "updated": 351,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0004",
-          "name": "Ogna Misjonsforsamling",
-          "created": 0,
-          "updated": 4,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0005",
-          "name": "OBS Bedehus",
-          "created": 0,
-          "updated": 29,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0006",
-          "name": "Varhaug Misjonshus",
-          "created": 0,
-          "updated": 18,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0007",
-          "name": "Vigrestad Misjonshus",
-          "created": 0,
-          "updated": 141,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0016",
-          "name": "Vigrestad Misjonshus Hovedsal",
-          "created": 0,
-          "updated": 203,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0017",
-          "name": "Vigrestad Misjonshus Fuglareiret",
-          "created": 0,
-          "updated": 13,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0018",
-          "name": "Vigrestad Misjonshus Baksal nord",
-          "created": 0,
-          "updated": 58,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0019",
-          "name": "Vigrestad Misjonshus Baksal sør",
-          "created": 0,
-          "updated": 10,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0020",
-          "name": "Vigrestad Misjonshus Kjøkken",
-          "created": 0,
-          "updated": 1,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0021",
-          "name": "Vigrestad Misjonshus Småsal",
-          "created": 0,
-          "updated": 0,
-          "skipped": 0,
-          "error": "Vigrestad-underkilde SRC-0021 ga ingen arrangementer i importvinduet",
-          "consecutiveFailures": 1,
-          "alarm": true,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0022",
-          "name": "Vigrestad Misjonshus Matsal",
-          "created": 0,
-          "updated": 12,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0023",
-          "name": "Vigrestad Misjonshus Festsal og salong",
-          "created": 0,
-          "updated": 8,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0024",
-          "name": "Vigrestad Misjonshus Kjøkken nede",
-          "created": 0,
-          "updated": 19,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0025",
-          "name": "Vigrestad Misjonshus Ope hus",
-          "created": 0,
-          "updated": 18,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0026",
-          "name": "Vigrestad Misjonshus Låffte",
-          "created": 0,
-          "updated": 3,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "SRC-0031",
-          "name": "Tryggheim",
-          "created": 0,
-          "updated": 0,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "GENERATED-NARBO-UNGDOMSLAGET",
-          "name": "Ungdomslaget Nærbø (generert)",
-          "created": 0,
-          "updated": 24,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "default",
-          "sourceId": "NLM-SOR-JAEREN",
-          "name": "NLM region sørvest",
-          "created": 0,
-          "updated": 0,
-          "skipped": 136,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "time",
-          "sourceId": "SRC-0008",
-          "name": "Bryne Frikyrkje",
-          "created": 0,
-          "updated": 25,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "time",
-          "sourceId": "SRC-0011",
-          "name": "Bedehuskirken",
-          "created": 0,
-          "updated": 19,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "time",
-          "sourceId": "SRC-0012",
-          "name": "Den norske kirke – Time",
-          "created": 0,
-          "updated": 146,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "time",
-          "sourceId": "SRC-0028",
-          "name": "Lye Forsamlingshus",
-          "created": 0,
-          "updated": 28,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "time",
-          "sourceId": "SRC-0029",
-          "name": "Fotland Bedehus",
-          "created": 0,
-          "updated": 6,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "time",
-          "sourceId": "SRC-0030",
-          "name": "Frøyland Forsamlingshus",
-          "created": 0,
-          "updated": 64,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "time",
-          "sourceId": "NLM-SOR-JAEREN",
-          "name": "NLM region sørvest",
-          "created": 0,
-          "updated": 0,
-          "skipped": 136,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "klepp",
-          "sourceId": "SRC-0014",
-          "name": "Klepp Frikyrkje",
-          "created": 1,
-          "updated": 24,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": [
-            {
-              "rowId": 6125,
-              "eventId": "EVT-47F603639ECB",
-              "title": "International meeting",
-              "startTime": "2027-01-31T10:00:00Z",
-              "endTime": "2027-01-31T11:30:00Z",
-              "organizer": "Klepp Frikyrkje",
-              "location": "Klepp Frikyrkje, Kleppe",
-              "source": "Klepp Frikyrkje",
-              "sourceEventId": "klepp-frikirke-8764725",
-              "active": true
-            }
-          ]
-        },
-        {
-          "area": "klepp",
-          "sourceId": "SRC-0015",
-          "name": "Kleppe Bedehus",
-          "created": 2,
-          "updated": 564,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": [
-            {
-              "rowId": 6126,
-              "eventId": "EVT-A05E5C69280F",
-              "title": "Kongebarna (Foaje)",
-              "startTime": "2027-12-06T08:30:00Z",
-              "endTime": "2027-12-06T11:30:00Z",
-              "organizer": "Kleppe Bedehus",
-              "location": "Kleppe Bedehus",
-              "source": "Kleppe Bedehus",
-              "sourceEventId": "kleppe-1828081800-kongebarna (foaje)",
-              "active": true
-            },
-            {
-              "rowId": 6127,
-              "eventId": "EVT-F5223134B9DC",
-              "title": "Familiekor (hovedsal og Foaje)",
-              "startTime": "2027-12-06T16:00:00Z",
-              "endTime": "2027-12-06T18:00:00Z",
-              "organizer": "Kleppe Bedehus",
-              "location": "Kleppe Bedehus",
-              "source": "Kleppe Bedehus",
-              "sourceEventId": "kleppe-1828108800-familiekor (hovedsal og foaje)",
-              "active": true
-            }
-          ]
-        },
-        {
-          "area": "klepp",
-          "sourceId": "NLM-SOR-JAEREN",
-          "name": "NLM region sørvest",
-          "created": 0,
-          "updated": 0,
-          "skipped": 136,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "sandnes",
-          "sourceId": "SRC-0009",
-          "name": "Fredheim Arena",
-          "created": 0,
-          "updated": 275,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "sandnes",
-          "sourceId": "SRC-0010",
-          "name": "Ebeneser Misjonsforsamling",
-          "created": 1,
-          "updated": 29,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": [
-            {
-              "rowId": 21632,
-              "eventId": "EVT-2798F7F97C84",
-              "title": "Lørdagsbønn",
-              "startTime": "2026-12-12T09:00:00Z",
-              "endTime": "2026-12-12T12:00:00Z",
-              "organizer": "Ebeneser Misjonsforsamling",
-              "location": "Ebeneser Misjonsforsamling, Sandnes",
-              "source": "Ebeneser Misjonsforsamling",
-              "sourceEventId": "ebeneser-2026-12-12-1000-lørdagsbønn",
-              "active": true
-            }
-          ]
-        },
-        {
-          "area": "sandnes",
-          "sourceId": "SRC-0013",
-          "name": "Den norske kirke – Sandnes",
-          "created": 3,
-          "updated": 1036,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": [
-            {
-              "rowId": 21633,
-              "eventId": "EVT-349E7C09EA9B",
-              "title": "Spor 0 Babysang",
-              "startTime": "2028-01-10T09:30:00Z",
-              "endTime": "2028-01-10T10:15:00Z",
-              "organizer": "Sandnes sokn",
-              "location": "Sandnes kirke, Kirkegaten, 4307 Sandnes",
-              "source": "Den norske kirke – Sandnes",
-              "sourceEventId": "kirken-79ddb95d-b0d3-4535-8e34-f1461a08665d",
-              "active": true
-            },
-            {
-              "rowId": 21634,
-              "eventId": "EVT-02A3E4358DA4",
-              "title": "Spor 0 Babysang",
-              "startTime": "2028-01-10T11:00:00Z",
-              "endTime": "2028-01-10T12:00:00Z",
-              "organizer": "Sandnes sokn",
-              "location": "Sandnes kirke, Kirkegaten, 4307 Sandnes",
-              "source": "Den norske kirke – Sandnes",
-              "sourceEventId": "kirken-e9772557-e370-4dd9-bcd9-3c707eb20017",
-              "active": true
-            },
-            {
-              "rowId": 21635,
-              "eventId": "EVT-98339EAF904F",
-              "title": "LMF i atriet",
-              "startTime": "2028-01-10T16:00:00Z",
-              "endTime": "2028-01-10T18:00:00Z",
-              "organizer": "Gand sokn",
-              "location": "Atriet i Gand kirke, Juvelveien 4, 4318 Sandnes",
-              "source": "Den norske kirke – Sandnes",
-              "sourceEventId": "kirken-e83ff7f7-d4c1-4baf-8ebf-391137c6d006",
-              "active": true
-            }
-          ]
-        },
-        {
-          "area": "sandnes",
-          "sourceId": "SRC-0014",
-          "name": "Misjonssalen Sandnes",
-          "created": 0,
-          "updated": 17,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        },
-        {
-          "area": "stavanger",
-          "sourceId": "SRC-IMI",
-          "name": "IMI-kirken",
-          "created": 0,
-          "updated": 19,
-          "skipped": 0,
-          "error": null,
-          "consecutiveFailures": 0,
-          "alarm": false,
-          "deferredAlarm": false,
-          "createdEvents": []
-        }
-      ],
-      "cleanupFinishedEvents": {
-        "preImport": {
-          "phase": "pre-import",
-          "deleted": 8,
-          "areas": [
-            {
-              "area": "default",
-              "areaName": "Felles",
-              "scanned": 2006,
-              "todayOslo": "2026-12-07",
-              "historyRetentionDays": 31,
-              "historyCutoffOslo": "2026-11-06",
-              "completedByEndTime": 2,
-              "completedByStartDate": 6,
-              "invalidDateRows": 0,
-              "candidates": 8,
-              "deleted": 8
-            },
-            {
-              "area": "time",
-              "areaName": "Time",
-              "scanned": 432,
-              "todayOslo": "2026-12-07",
-              "historyRetentionDays": 31,
-              "historyCutoffOslo": "2026-11-06",
-              "completedByEndTime": 0,
-              "completedByStartDate": 0,
-              "invalidDateRows": 0,
-              "candidates": 0,
-              "deleted": 0
-            },
-            {
-              "area": "klepp",
-              "areaName": "Klepp",
-              "scanned": 770,
-              "todayOslo": "2026-12-07",
-              "historyRetentionDays": 31,
-              "historyCutoffOslo": "2026-11-06",
-              "completedByEndTime": 0,
-              "completedByStartDate": 0,
-              "invalidDateRows": 0,
-              "candidates": 0,
-              "deleted": 0
-            },
-            {
-              "area": "sandnes",
-              "areaName": "Sandnes",
-              "scanned": 2417,
-              "todayOslo": "2026-12-07",
-              "historyRetentionDays": 31,
-              "historyCutoffOslo": "2026-11-06",
-              "completedByEndTime": 0,
-              "completedByStartDate": 0,
-              "invalidDateRows": 0,
-              "candidates": 0,
-              "deleted": 0
-            },
-            {
-              "area": "stavanger",
-              "areaName": "Stavanger",
-              "scanned": 45,
-              "todayOslo": "2026-12-07",
-              "historyRetentionDays": 31,
-              "historyCutoffOslo": "2026-11-06",
-              "completedByEndTime": 0,
-              "completedByStartDate": 0,
-              "invalidDateRows": 0,
-              "candidates": 0,
-              "deleted": 0
-            }
-          ]
-        },
-        "postImport": {
-          "phase": "post-import",
-          "deleted": 0,
-          "areas": [
-            {
-              "area": "default",
-              "areaName": "Felles",
-              "scanned": 1998,
-              "todayOslo": "2026-12-07",
-              "historyRetentionDays": 31,
-              "historyCutoffOslo": "2026-11-06",
-              "completedByEndTime": 0,
-              "completedByStartDate": 0,
-              "invalidDateRows": 0,
-              "candidates": 0,
-              "deleted": 0
-            },
-            {
-              "area": "time",
-              "areaName": "Time",
-              "scanned": 432,
-              "todayOslo": "2026-12-07",
-              "historyRetentionDays": 31,
-              "historyCutoffOslo": "2026-11-06",
-              "completedByEndTime": 0,
-              "completedByStartDate": 0,
-              "invalidDateRows": 0,
-              "candidates": 0,
-              "deleted": 0
-            },
-            {
-              "area": "klepp",
-              "areaName": "Klepp",
-              "scanned": 773,
-              "todayOslo": "2026-12-07",
-              "historyRetentionDays": 31,
-              "historyCutoffOslo": "2026-11-06",
-              "completedByEndTime": 0,
-              "completedByStartDate": 0,
-              "invalidDateRows": 0,
-              "candidates": 0,
-              "deleted": 0
-            },
-            {
-              "area": "sandnes",
-              "areaName": "Sandnes",
-              "scanned": 2421,
-              "todayOslo": "2026-12-07",
-              "historyRetentionDays": 31,
-              "historyCutoffOslo": "2026-11-06",
-              "completedByEndTime": 0,
-              "completedByStartDate": 0,
-              "invalidDateRows": 0,
-              "candidates": 0,
-              "deleted": 0
-            },
-            {
-              "area": "stavanger",
-              "areaName": "Stavanger",
-              "scanned": 45,
-              "todayOslo": "2026-12-07",
-              "historyRetentionDays": 31,
-              "historyCutoffOslo": "2026-11-06",
-              "completedByEndTime": 0,
-              "completedByStartDate": 0,
-              "invalidDateRows": 0,
-              "candidates": 0,
-              "deleted": 0
-            }
-          ]
-        }
-      },
-      "meetingTypeSync": {
-        "master": {
-          "key": "default",
-          "name": "Felles",
-          "tableId": 1137511,
-          "count": 22
-        },
-        "targets": [
-          {
-            "key": "time",
-            "name": "Time",
-            "tableId": 1193654,
-            "masterCount": 22,
-            "localBefore": 23,
-            "created": 0,
-            "updated": 0,
-            "extraLocalCount": 0,
-            "extraLocal": []
-          },
-          {
-            "key": "klepp",
-            "name": "Klepp",
-            "tableId": 1193660,
-            "masterCount": 22,
-            "localBefore": 22,
-            "created": 0,
-            "updated": 0,
-            "extraLocalCount": 0,
-            "extraLocal": []
-          },
-          {
-            "key": "sandnes",
-            "name": "Sandnes",
-            "tableId": 1144925,
-            "masterCount": 22,
-            "localBefore": 22,
-            "created": 0,
-            "updated": 0,
-            "extraLocalCount": 0,
-            "extraLocal": []
-          },
-          {
-            "key": "stavanger",
-            "name": "Stavanger",
-            "tableId": 1146150,
-            "masterCount": 22,
-            "localBefore": 22,
-            "created": 0,
-            "updated": 0,
-            "extraLocalCount": 0,
-            "extraLocal": []
-          }
-        ],
-        "deleted": 0
-      },
-      "migrations": [
-        {
-          "area": "time",
-          "areaName": "Time",
-          "matchedSourceIds": 6,
-          "matchedSourceNames": 6,
-          "oldSourcesDisabled": 0,
-          "oldEventsDeactivated": 0,
-          "deletedRows": 0
-        },
-        {
-          "area": "klepp",
-          "areaName": "Klepp",
-          "matchedSourceIds": 2,
-          "matchedSourceNames": 2,
-          "oldSourcesDisabled": 0,
-          "oldEventsDeactivated": 0,
-          "deletedRows": 0
-        },
-        {
-          "area": "sandnes",
-          "areaName": "Sandnes",
-          "matchedSourceIds": 4,
-          "matchedSourceNames": 4,
-          "oldSourcesDisabled": 0,
-          "oldEventsDeactivated": 0,
-          "deletedRows": 0
-        },
-        {
-          "area": "stavanger",
-          "areaName": "Stavanger",
-          "matchedSourceIds": 1,
-          "matchedSourceNames": 1,
-          "oldSourcesDisabled": 0,
-          "oldEventsDeactivated": 0,
-          "deletedRows": 0
-        }
-      ],
-      "snapshotDedupe": {
-        "organizer": "Vigrestad Misjonshus",
-        "duplicateGroups": 193,
-        "overlapGroups": 193,
-        "removedFromSnapshot": 325,
         "exactDuplicatesRemoved": 6,
         "baserowRowsChanged": 0
       }
